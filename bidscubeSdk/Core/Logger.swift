@@ -5,8 +5,11 @@ public class Logger {
     
     // MARK: - Properties
     
-    private static var isLoggingEnabled: Bool = true
+    private static var isLoggingEnabled: Bool = false
     private static var isDebugMode: Bool = false
+
+    /// Test/debug accessor. Production code should use `SDKConfig.enableLogging`.
+    internal static var isEnabled: Bool { isLoggingEnabled }
     
     // MARK: - Configuration
     

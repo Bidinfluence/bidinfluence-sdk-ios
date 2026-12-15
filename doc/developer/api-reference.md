@@ -11,16 +11,22 @@ Complete reference for public static methods on `BidscubeSDK` (`bidscubeSdk/Bids
 | Method | Description |
 |--------|-------------|
 | `initialize(config: SDKConfig)` | Required before ads. Configures logger, optional SKAdNetwork. |
-| `initialize()` | Default config: logging on, SKAdNetwork on, default base URL. |
+| `initialize()` | Default config: logging **off**, SKAdNetwork on, default base URL. |
 | `isInitialized() -> Bool` | Whether config exists. |
-| `getConfiguration() -> SDKConfig?` | Current config snapshot. |
+| `getConfiguration() -> SDKConfig?` | Current config (consent fields are mutable). |
 | `cleanup()` | Removes banners, clears config, consent flags, positions. |
+| `setGdpr(_:)` / `setHasUserConsent(_:)` / `setGdprConsent(_:)` | Dynamic GDPR overrides for subsequent ad requests |
+| `setUsPrivacy(_:)` / `setDoNotSell(_:)` | Dynamic US Privacy / do-not-sell overrides |
+| `setCoppa(_:)` / `setIsAgeRestrictedUser(_:)` | Dynamic COPPA / age-restricted overrides |
 
 ### `SDKConfig.Builder` options
 
 | Builder method | Default | Purpose |
 |----------------|---------|---------|
-| `enableLogging(_:)` | true | SDK log output |
+| `enableLogging(_:)` | false | SDK log output (opt in for debug) |
+| `gdpr(_:)` / `hasUserConsent(_:)` / `gdprConsent(_:)` | nil | GDPR applies / consent / TCF string; override IAB keys |
+| `usPrivacy(_:)` / `doNotSell(_:)` | nil | US Privacy string / do-not-sell; override IAB keys |
+| `coppa(_:)` / `isAgeRestrictedUser(_:)` | nil | COPPA / age-restricted user |
 | `enableDebugMode(_:)` | false | Debug query params |
 | `defaultAdTimeout(_:)` | 30000 ms | Ad load timeout hint |
 | `defaultAdPosition(_:)` | `.unknown` | Fallback layout position |
@@ -132,16 +138,18 @@ Native ads fire **impression trackers** on display (once per load).
 
 ---
 
-## Consent (stub implementation)
+## Consent
 
-Current implementation is a **placeholder** — auto-grants on form show.
+Ad-request privacy params are resolved on **every** request by `ConsentManager` from `UserDefaults.standard` (IAB TCF / US Privacy keys written by Google UMP, AppLovin MAX, etc.) plus optional `SDKConfig` overrides. See [skadnetwork-consent.md](skadnetwork-consent.md).
+
+The CMP UI helpers below remain a **placeholder** — they do not show a real UMP form.
 
 | Method | Description |
 |--------|-------------|
 | `requestConsentInfoUpdate(callback:)` | Delayed `onConsentInfoUpdated` |
 | `showConsentForm(callback:)` | Shows form callback chain; grants ads + analytics |
 | `enableConsentDebugMode(testDeviceId:)` | Stores debug device ID |
-| `resetConsent()` | Clears consent flags |
+| `resetConsent()` | Clears stub consent flags (does not clear IAB `UserDefaults`) |
 | `isConsentRequired()` | Returns internal flag (default false) |
 | `hasAdsConsent()` / `hasAnalyticsConsent()` | Flag getters |
 | `getConsentStatusSummary()` | Debug string |

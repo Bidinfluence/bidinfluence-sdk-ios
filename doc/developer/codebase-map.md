@@ -17,7 +17,8 @@ Complete map of the `bidscubeSdk` module and supporting repo files.
 | File | Public | Description |
 |------|--------|-------------|
 | `Constants.swift` | Yes | Base URL, error codes, query param keys, `sdkVersion` |
-| `SDKConfig.swift` | Yes | Builder for SDK initialization options |
+| `SDKConfig.swift` | Yes | Builder for SDK initialization options; mutable consent fields |
+| `ConsentManager.swift` | Yes | IAB TCF / US Privacy from `UserDefaults.standard`; IDFA gating |
 | `Callbacks.swift` | Yes | `AdCallback`, `ConsentCallback` protocols |
 | `AdType.swift` | Yes | `.image`, `.video`, `.native` |
 | `AdPosition.swift` | Yes | `.header`, `.footer`, `.sidebar`, `.fullScreen`, `.unknown` |
@@ -36,7 +37,7 @@ Complete map of the `bidscubeSdk` module and supporting repo files.
 |------|-------------|
 | `URLBuilder.swift` | Builds GET URLs with device, privacy, SKAdNetwork params |
 | `NetworkManager.swift` | Singleton HTTP client (GET/POST, error mapping) |
-| `DeviceInfo.swift` | Bundle ID, screen size, UA, IDFA, privacy strings |
+| `DeviceInfo.swift` | Bundle ID, screen size, UA; privacy/IDFA delegated to `ConsentManager` |
 
 ---
 
@@ -133,7 +134,7 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 | File | Description |
 |------|-------------|
 | `Package.swift` | SPM: iOS 13+, IMA from Google SPM |
-| `bidscubeSdk.podspec` | CocoaPods spec v1.2.5; version must match `Constants.sdkVersion` and the release tag |
+| `bidscubeSdk.podspec` | CocoaPods spec; version must match `Constants.sdkVersion` and the release tag |
 | `Podfile` | Test app dependencies |
 | `bidscubeSdk.xcodeproj/project.pbxproj` | Targets, exclusions, IMA SPM link |
 | `.github/workflows/publish.yml` | Tag-triggered CocoaPods + GitHub Release |

@@ -28,9 +28,9 @@ Configured via `SDKConfig.Builder.baseURL(_:)` or `Constants.baseURL`.
 | `lang` | Device language |
 | `w`, `h` | Screen dimensions |
 | `ua` | Device user agent |
-| `ifa` | IDFA (if authorized) |
-| `dnt` | Do-not-track flag |
-| Privacy | `gdpr`, `gdpr_consent`, `us_privacy`, `ccpa`, `coppa` from UserDefaults / app |
+| `ifa` | IDFA when allowed; **omitted** (never the zero UUID) when ATT unauthorized, COPPA, GDPR-without-consent, or US do-not-sell |
+| `dnt` | `"1"` when IDFA is gated, otherwise `"0"` |
+| Privacy | `gdpr`, `gdpr_consent`, `us_privacy`, `ccpa`, `coppa` from `ConsentManager` (`UserDefaults.standard` IAB keys + `SDKConfig` overrides) |
 
 ### Per ad type
 

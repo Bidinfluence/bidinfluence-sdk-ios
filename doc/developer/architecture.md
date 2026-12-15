@@ -178,7 +178,7 @@ Integrators on iOS 13 use SPM/Pods metadata. Internal Xcode project may use iOS 
 | Custom render | Implement `onAdRenderOverride` |
 | Custom end card metadata | Extend server + `VideoInterstitialMetadata` |
 | New ad format | New view + BidscubeSDK methods + URLBuilder |
-| Consent | Replace stub in BidscubeSDK consent methods |
+| Consent | Host CMP writes IAB keys to `UserDefaults.standard`; optional `SDKConfig` / `BidscubeSDK.set*` overrides; CMP UI helpers remain stubs |
 
 ---
 

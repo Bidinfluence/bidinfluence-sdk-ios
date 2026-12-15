@@ -2,7 +2,7 @@
 
 Bidscube iOS SDK is a lightweight ad SDK for displaying image, banner, native, and video ads on iOS.
 
-**Current version:** `1.2.13` · **Package:** `bidscubeSdk` · **Minimum iOS:** 13.0
+**Current version:** `1.2.14` · **Package:** `bidscubeSdk` · **Minimum iOS:** 13.0
 
 In-repo documentation: `bidscubeSdk/bidscubeSdk.docc/` (DocC) and `doc/` (developer guides).
 
@@ -26,15 +26,15 @@ The SDK uses the existing legacy GET ad request flow. OpenRTB support is respons
 - CocoaPods 1.10.0+ or Swift Package Manager
 
 ### AppLovin MAX mediation
-**Versions are separate:** the BidsCube iOS library is **`bidscubeSdk`** (e.g. **1.2.13**). The AppLovin pod **`AppLovinMediationBidscubeAdapter`** has its **own** version (e.g. **1.0.3**) and declares `bidscubeSdk ~> 1.2` — CocoaPods installs **bidscubeSdk** transitively; you do **not** add `pod 'bidscubeSdk'` when you already use the adapter. Also add **AppLovinSDK** (≥ 13.0). Deployment target iOS 13.0+.
+**Versions are separate:** the BidsCube iOS library is **`bidscubeSdk`** (e.g. **1.2.14**). The AppLovin pod **`AppLovinMediationBidscubeAdapter`** has its **own** version (e.g. **1.0.3**) and declares `bidscubeSdk ~> 1.2` — CocoaPods installs **bidscubeSdk** transitively; you do **not** add `pod 'bidscubeSdk'` when you already use the adapter. Also add **AppLovinSDK** (≥ 13.0). Deployment target iOS 13.0+.
 
 ## Installation
 ### Swift Package Manager (recommended)
 1. File → **Add Package Dependencies** → `https://github.com/bidscube/bidscube-sdk-ios.git`
-2. Pick BidsCube library version **1.2.13** (or `from: "1.2.13"` in `Package.swift`)
+2. Pick BidsCube library version **1.2.14** (or `from: "1.2.14"` in `Package.swift`)
 ```swift
 dependencies: [
-    .package(url: "https://github.com/bidscube/bidscube-sdk-ios.git", from: "1.2.13")
+    .package(url: "https://github.com/bidscube/bidscube-sdk-ios.git", from: "1.2.14")
 ]
 ```
 
@@ -44,13 +44,13 @@ platform :ios, '13.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'bidscubeSdk', '~> 1.2.13'
+  pod 'bidscubeSdk', '~> 1.2.14'
 end
 ```
 Run `pod install`.
 
 ### CocoaPods + AppLovin MAX (example)
-Adapter pod version (e.g. **1.0.3**) ≠ `bidscubeSdk` version (**1.2.13**). Only adapter + AppLovinSDK; `bidscubeSdk` comes transitively.
+Adapter pod version (e.g. **1.0.3**) ≠ `bidscubeSdk` version (**1.2.14**). Only adapter + AppLovinSDK; `bidscubeSdk` comes transitively.
 
 ```ruby
 platform :ios, '13.0'
@@ -372,6 +372,12 @@ let config = SDKConfig.Builder()
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Changelog
+
+### Version 1.2.14 (2026-12-15)
+- **Consent:** `ConsentManager` reads `IABTCF_TCString`, `IABTCF_gdprApplies`, and `IABUSPrivacy_String` from `UserDefaults.standard` on every ad request (UMP / MAX CMP storage).
+- **SDKConfig:** public mutable `gdpr` / `hasUserConsent` / `gdprConsent` / `usPrivacy` / `doNotSell` / `coppa` / `isAgeRestrictedUser`; `BidscubeSDK.set*` overrides for mediation adapters. Explicit config wins over IAB keys.
+- **IDFA:** omit `ifa` (never send the zero UUID) when ATT is unauthorized, COPPA, GDPR-without-consent, or US do-not-sell (USP 3rd character `Y`).
+- **Logging:** `enableLogging` defaults to `false` in `SDKConfig`, `Logger`, and parameterless `initialize()`.
 
 ### Version 1.2.13 (2026-11-30)
 - **Privacy:** `PrivacyInfo.xcprivacy` packaged in SPM and CocoaPods (UserDefaults required-reason API).

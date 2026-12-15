@@ -25,13 +25,16 @@ BidscubeSDK.initialize(config: config)
 BidscubeSDK.initialize()
 ```
 
-The parameterless initializer enables logging, uses `Constants.baseURL`, and enables SKAdNetwork with placeholder defaults.
+The parameterless initializer leaves logging **off**, uses `Constants.baseURL`, and enables SKAdNetwork with placeholder defaults. Call `.enableLogging(true)` in debug builds if you need console output.
 
 ## Builder options
 
 | Method | Description |
 |--------|-------------|
-| `enableLogging(_:)` | Console logging |
+| `enableLogging(_:)` | Console logging (default `false`) |
+| `gdpr(_:)` / `hasUserConsent(_:)` / `gdprConsent(_:)` | GDPR applies, consent flag, TCF string |
+| `usPrivacy(_:)` / `doNotSell(_:)` | US Privacy string / do-not-sell |
+| `coppa(_:)` / `isAgeRestrictedUser(_:)` | COPPA / age-restricted user |
 | `enableDebugMode(_:)` | Debug query parameters on ad requests |
 | `defaultAdTimeout(_:)` | Request timeout in milliseconds |
 | `defaultAdPosition(_:)` | Default `AdPosition` when none is set |

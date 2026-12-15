@@ -55,51 +55,61 @@ Debug: `BidscubeSDK.debugInfoPlistStructure()`
 
 ---
 
-## Consent (current stub)
+## Consent
 
-**Location:** `BidscubeSDK.swift` consent section
+**Files:** `ConsentManager.swift`, `SDKConfig.swift`, `BidscubeSDK.swift`
 
-### Current behaviour
+The SDK does **not** present a CMP. It reads IAB strings that Google UMP, AppLovin MAX, and other CMPs write to `UserDefaults.standard` on **every** ad request, and applies optional `SDKConfig` overrides (explicit values win).
 
-| API | Behaviour |
-|-----|-----------|
-| `requestConsentInfoUpdate` | 0.1s delay → `onConsentInfoUpdated` |
-| `showConsentForm` | Auto-grants ads + analytics consent |
-| `resetConsent` | Clears internal flags |
-| `isConsentRequired` | Returns stored flag (default false) |
+### IAB keys (`UserDefaults.standard` only)
 
-### Not implemented
+Do not use a custom `UserDefaults` suite. UMP/MAX write here:
 
-- Real TCF / UMP integration
-- `onConsentDenied`, `onConsentInfoUpdateFailed`, geographic rules
-- Persistent consent storage
+| Key | Type | Maps to |
+|-----|------|---------|
+| `IABTCF_TCString` | `String?` | `gdpr_consent` |
+| `IABTCF_gdprApplies` | `Int` / `NSNumber` / `Bool` via `object(forKey:)` | `gdpr` `"1"` / `"0"` |
+| `IABUSPrivacy_String` | `String?` | `us_privacy` |
 
-### Internal flags
+### Public overrides (`SDKConfig` / `BidscubeSDK`)
 
-```swift
-consentRequired: Bool
-hasAdsConsentFlag: Bool
-hasAnalyticsConsentFlag: Bool
-consentDebugDeviceId: String?
-```
+Mutable after `initialize`, before `loadAd`:
 
-### Future work
+| API | Query param |
+|-----|-------------|
+| `gdpr` / `setGdpr` | `gdpr` |
+| `hasUserConsent` / `setHasUserConsent` | Implies `gdpr=1` when `false` and no TCF string |
+| `gdprConsent` / `setGdprConsent` | `gdpr_consent` |
+| `usPrivacy` / `setUsPrivacy` | `us_privacy` |
+| `doNotSell` / `setDoNotSell` | Gates IDFA; USP 3rd character `Y` also means do-not-sell |
+| `coppa` / `isAgeRestrictedUser` | `coppa` |
 
-Replace stub with Google UMP or custom CMP; wire privacy params in URLBuilder from real consent strings.
+### IDFA gating
+
+`ifa` is omitted (never sent as `00000000-0000-0000-0000-000000000000`) when any of:
+
+1. ATT is not `.authorized` (iOS 14+)
+2. `coppa` / `isAgeRestrictedUser` is true
+3. GDPR applies and (`hasUserConsent == false` or no TCF string)
+4. `doNotSell == true` or `us_privacy` 3rd character is `Y`
+
+### CMP UI stub
+
+`requestConsentInfoUpdate` / `showConsentForm` remain placeholders (auto-grant). Host apps should use UMP or a mediation CMP; the Direct SDK will pick up the stored IAB keys.
 
 ---
 
 ## Privacy query parameters
 
-**File:** `Constants.Privacy` + `DeviceInfo`
+**File:** `ConsentManager` → `URLBuilder`
 
-Sent on ad requests when available:
-- `gdpr`, `gdpr_consent`
-- `us_privacy`
-- `ccpa`, `coppa`
-- `dnt`, `ifa`
+Sent on ad requests when known:
+- `gdpr`, `gdpr_consent` (when a TCF string exists)
+- `us_privacy` (when a USP string exists)
+- `ccpa` (when `IABCCPA_Consent` exists), `coppa` (always `"0"` or `"1"`)
+- `dnt`; `ifa` only when gating allows a real IDFA
 
-Source: UserDefaults / app configuration (see DeviceInfo implementation).
+Source: `UserDefaults.standard` IAB keys, then `SDKConfig` overrides.
 
 ---
 

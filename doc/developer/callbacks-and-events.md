@@ -139,7 +139,7 @@ From `Constants.ErrorCodes`:
 | `onConsentNotRequired` | **Never called** |
 | `onConsentStatusChanged` | `true` after grant |
 
-**Important:** Consent is a stub. Real UMP/consent SDK integration is future work.
+**Important:** CMP UI helpers are still a stub. Ad-request TCF / US Privacy / COPPA / IDFA gating is live via `ConsentManager` reading `UserDefaults.standard` (see [skadnetwork-consent.md](skadnetwork-consent.md)).
 
 ---
 

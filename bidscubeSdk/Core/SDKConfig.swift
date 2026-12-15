@@ -20,6 +20,25 @@ public final class SDKConfig {
     /// When true, fullscreen video closes immediately after completion/skip without end card.
     public let autoClose: Bool
 
+    /// Whether GDPR applies. Maps to query param `gdpr` (`"1"` / `"0"`).
+    /// Mutable so mediation adapters can forward per-request consent.
+    public var gdpr: Bool?
+    /// Explicit GDPR user consent. `false` without a TCF string implies GDPR applies and no consent.
+    public var hasUserConsent: Bool?
+    /// IAB TCF v2.2 consent string. Maps to `gdpr_consent`. Takes precedence over `IABTCF_TCString`.
+    public var gdprConsent: String?
+    /// IAB US Privacy string. Maps to `us_privacy`. Takes precedence over `IABUSPrivacy_String`.
+    public var usPrivacy: String?
+    /// Explicit US "do not sell" / opt-out of sale. Gates IDFA when `true`.
+    public var doNotSell: Bool?
+    /// COPPA / child-directed treatment. Maps to `coppa` (`"1"` / `"0"`).
+    public var coppa: Bool?
+    /// Alias for `coppa` (MAX / IAB "age-restricted user" naming).
+    public var isAgeRestrictedUser: Bool? {
+        get { coppa }
+        set { coppa = newValue }
+    }
+
     private init(enableLogging: Bool,
                  enableDebugMode: Bool,
                  defaultAdTimeoutMs: Int,
@@ -34,7 +53,13 @@ public final class SDKConfig {
                  videoPodContinueOnSlotError: Bool,
                  videoPodShowCounter: Bool,
                  userId: String?,
-                 autoClose: Bool
+                 autoClose: Bool,
+                 gdpr: Bool?,
+                 hasUserConsent: Bool?,
+                 gdprConsent: String?,
+                 usPrivacy: String?,
+                 doNotSell: Bool?,
+                 coppa: Bool?
 ) {
         self.enableLogging = enableLogging
         self.enableDebugMode = enableDebugMode
@@ -51,10 +76,16 @@ public final class SDKConfig {
         self.videoPodShowCounter = videoPodShowCounter
         self.userId = userId
         self.autoClose = autoClose
+        self.gdpr = gdpr
+        self.hasUserConsent = hasUserConsent
+        self.gdprConsent = gdprConsent
+        self.usPrivacy = usPrivacy
+        self.doNotSell = doNotSell
+        self.coppa = coppa
     }
 
     public final class Builder {
-        private var enableLogging: Bool = true
+        private var enableLogging: Bool = false
         private var enableDebugMode: Bool = false
         private var defaultAdTimeoutMs: Int = 30000
         private var defaultAdPosition: AdPosition = .unknown
@@ -69,6 +100,12 @@ public final class SDKConfig {
         private var videoPodShowCounter: Bool = true
         private var userId: String? = nil
         private var autoClose: Bool = false
+        private var gdpr: Bool? = nil
+        private var hasUserConsent: Bool? = nil
+        private var gdprConsent: String? = nil
+        private var usPrivacy: String? = nil
+        private var doNotSell: Bool? = nil
+        private var coppa: Bool? = nil
 
         public init() {}
 
@@ -169,6 +206,55 @@ public final class SDKConfig {
             return self
         }
 
+        /// Whether GDPR applies (`gdpr` query param). `nil` reads `IABTCF_gdprApplies`.
+        @discardableResult
+        public func gdpr(_ value: Bool?) -> Builder {
+            self.gdpr = value
+            return self
+        }
+
+        /// Explicit GDPR user consent. `false` without a TCF string implies GDPR applies / no consent.
+        @discardableResult
+        public func hasUserConsent(_ value: Bool?) -> Builder {
+            self.hasUserConsent = value
+            return self
+        }
+
+        /// IAB TCF v2.2 string sent as `gdpr_consent`. Overrides `IABTCF_TCString`.
+        @discardableResult
+        public func gdprConsent(_ value: String?) -> Builder {
+            self.gdprConsent = trimmedOrNil(value)
+            return self
+        }
+
+        /// IAB US Privacy string sent as `us_privacy`. Overrides `IABUSPrivacy_String`.
+        @discardableResult
+        public func usPrivacy(_ value: String?) -> Builder {
+            self.usPrivacy = trimmedOrNil(value)
+            return self
+        }
+
+        /// Explicit US "do not sell". Gates IDFA when `true`.
+        @discardableResult
+        public func doNotSell(_ value: Bool?) -> Builder {
+            self.doNotSell = value
+            return self
+        }
+
+        /// COPPA / child-directed. Sent as `coppa=1` when `true`.
+        @discardableResult
+        public func coppa(_ value: Bool?) -> Builder {
+            self.coppa = value
+            return self
+        }
+
+        /// Alias for ``coppa(_:)``.
+        @discardableResult
+        public func isAgeRestrictedUser(_ value: Bool?) -> Builder {
+            self.coppa = value
+            return self
+        }
+
         public func build() -> SDKConfig {
             SDKConfig(
                 enableLogging: enableLogging,
@@ -185,8 +271,20 @@ public final class SDKConfig {
                 videoPodContinueOnSlotError: videoPodContinueOnSlotError,
                 videoPodShowCounter: videoPodShowCounter,
                 userId: userId,
-                autoClose: autoClose
+                autoClose: autoClose,
+                gdpr: gdpr,
+                hasUserConsent: hasUserConsent,
+                gdprConsent: gdprConsent,
+                usPrivacy: usPrivacy,
+                doNotSell: doNotSell,
+                coppa: coppa
             )
+        }
+
+        private func trimmedOrNil(_ value: String?) -> String? {
+            guard let value else { return nil }
+            let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
         }
     }
 

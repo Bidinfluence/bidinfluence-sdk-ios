@@ -2,7 +2,7 @@
 
 **Repository:** `bidscube-sdk-ios`  
 **Package:** `bidscubeSdk`  
-**Current version:** 1.2.13  
+**Current version:** 1.2.14  
 **Minimum iOS:** 13.0  
 
 Ця папка містить **внутрішню та інтеграційну** документацію для команди BidsCube (інженери, QA, продукт, реліз).
@@ -22,7 +22,7 @@
 |------|------------|------|
 | **New engineer** | [developer/team-onboarding.md](developer/team-onboarding.md) | [developer/codebase-map.md](developer/codebase-map.md), [developer/architecture.md](developer/architecture.md) |
 | **Integrator / client support** | [developer/integration-guide.md](developer/integration-guide.md) | [developer/api-reference.md](developer/api-reference.md), [developer/callbacks-and-events.md](developer/callbacks-and-events.md) |
-| **PM / management** | [management/product-overview.md](management/product-overview.md) | [management/release-1.2.13.md](management/release-1.2.13.md) |
+| **PM / management** | [management/product-overview.md](management/product-overview.md) | [management/release-1.2.14.md](management/release-1.2.14.md) |
 | **QA** | [qa/test-app-guide.md](qa/test-app-guide.md) | [qa/video-interstitial-qa.md](qa/video-interstitial-qa.md), [qa/full-regression-checklist.md](qa/full-regression-checklist.md) |
 | **Release owner** | [developer/build-release-ci.md](developer/build-release-ci.md) | [`RELEASE.md`](../RELEASE.md) |
 
@@ -35,6 +35,7 @@
 | Document | Description |
 |----------|-------------|
 | [product-overview.md](management/product-overview.md) | SDK capabilities, ad formats, distribution |
+| [release-1.2.14.md](management/release-1.2.14.md) | IAB TCF / US Privacy, IDFA gating, logging default off |
 | [release-1.2.13.md](management/release-1.2.13.md) | Privacy manifest, ATT/IDFA, HTTP 204 noFill, WKWebView lifecycle |
 | [release-1.2.8.md](management/release-1.2.8.md) | Rewarded leave-confirm, real ad-view callbacks, parsers/HTTP tests |
 | [release-1.2.7.md](management/release-1.2.7.md) | Video interstitial autoClose, skip 15s, end card UX |
@@ -55,7 +56,7 @@
 | [networking.md](developer/networking.md) | URLBuilder, GET flow, response parsing |
 | [openrtb-podded-video.md](developer/openrtb-podded-video.md) | **1.2.5** — response-side OpenRTB pod parsing |
 | [video-interstitial.md](developer/video-interstitial.md) | Video interstitial module (1.2.4+) |
-| [skadnetwork-consent.md](developer/skadnetwork-consent.md) | SKAdNetwork, consent stub |
+| [skadnetwork-consent.md](developer/skadnetwork-consent.md) | SKAdNetwork, IAB TCF / US Privacy, IDFA gating |
 | [integration-guide.md](developer/integration-guide.md) | Host app integration |
 | [build-release-ci.md](developer/build-release-ci.md) | Version bump, tags, CI, CocoaPods |
 | [troubleshooting.md](developer/troubleshooting.md) | Common issues |
@@ -82,7 +83,7 @@
 | OpenRTB | Response-side pod parsing only — **no POST bid client** |
 | Video interstitial | `showInterstitialVideoAd` → `VideoInterstitialPresenter` |
 | Rewarded video | `showRewardedVideoAd` → `AdViewController` / `VideoAdView` |
-| Git release tag | `v1.2.13` |
+| Git release tag | `v1.2.14` |
 | CI | `.github/workflows/publish.yml` on tag push |
 
 ---

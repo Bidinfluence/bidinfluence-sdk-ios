@@ -10,7 +10,8 @@ public struct URLBuilder {
         debug: Bool,
         ctaText: String? = nil,
         includeSKAdNetworks: Bool = true,
-        userId: String? = nil
+        userId: String? = nil,
+        config: SDKConfig? = nil
     ) -> URL? {
         return buildAdRequestURL(
             base: Constants.baseURL,
@@ -21,7 +22,8 @@ public struct URLBuilder {
             debug: debug,
             ctaText: ctaText,
             includeSKAdNetworks: includeSKAdNetworks,
-            userId: userId
+            userId: userId,
+            config: config
         )
     }
 
@@ -34,15 +36,17 @@ public struct URLBuilder {
         debug: Bool,
         ctaText: String? = nil,
         includeSKAdNetworks: Bool = true,
-        userId: String? = nil
+        userId: String? = nil,
+        config: SDKConfig? = nil
     ) -> URL? {
         guard var components = URLComponents(string: base) else {
             logError("Failed to create URL components from base: \(base)")
             return nil
         }
 
-        var queryItems = buildCommonQueryItems(placementId: placementId, adType: adType)
-        queryItems.append(contentsOf: buildPrivacyQueryItems())
+        let signals = ConsentManager.resolve(config: config)
+        var queryItems = buildCommonQueryItems(placementId: placementId, adType: adType, signals: signals)
+        queryItems.append(contentsOf: buildPrivacyQueryItems(signals))
 
         if let userId = userId?.trimmingCharacters(in: .whitespacesAndNewlines), !userId.isEmpty {
             queryItems.append(URLQueryItem(name: Constants.QueryParams.userId, value: userId))
@@ -74,7 +78,7 @@ public struct URLBuilder {
         return finalURL
     }
 
-    private static func buildCommonQueryItems(placementId: String, adType: AdType) -> [URLQueryItem] {
+    private static func buildCommonQueryItems(placementId: String, adType: AdType, signals: PrivacySignals) -> [URLQueryItem] {
         var items: [URLQueryItem] = []
         items.append(URLQueryItem(name: Constants.QueryParams.placementId, value: placementId))
         
@@ -89,8 +93,10 @@ public struct URLBuilder {
         items.append(URLQueryItem(name: Constants.QueryParams.deviceWidth, value: String(DeviceInfo.deviceWidth)))
         items.append(URLQueryItem(name: Constants.QueryParams.deviceHeight, value: String(DeviceInfo.deviceHeight)))
         items.append(URLQueryItem(name: Constants.QueryParams.userAgent, value: DeviceInfo.userAgent))
-        items.append(URLQueryItem(name: Constants.QueryParams.advertisingId, value: DeviceInfo.advertisingIdentifier))
-        items.append(URLQueryItem(name: Constants.QueryParams.doNotTrack, value: String(DeviceInfo.doNotTrack)))
+        if let ifa = signals.ifa, !ifa.isEmpty, ifa != ConsentManager.zeroedIDFA {
+            items.append(URLQueryItem(name: Constants.QueryParams.advertisingId, value: ifa))
+        }
+        items.append(URLQueryItem(name: Constants.QueryParams.doNotTrack, value: signals.dnt))
 
         return items
     }
@@ -121,14 +127,22 @@ public struct URLBuilder {
         return items
     }
 
-    private static func buildPrivacyQueryItems() -> [URLQueryItem] {
+    private static func buildPrivacyQueryItems(_ signals: PrivacySignals) -> [URLQueryItem] {
         var items: [URLQueryItem] = []
 
-        items.append(URLQueryItem(name: Constants.Privacy.gdprKey, value: DeviceInfo.gdpr))
-        items.append(URLQueryItem(name: Constants.Privacy.gdprConsentKey, value: DeviceInfo.gdprConsent))
-        items.append(URLQueryItem(name: Constants.Privacy.usPrivacyKey, value: DeviceInfo.usPrivacy))
-        items.append(URLQueryItem(name: Constants.Privacy.ccpaKey, value: DeviceInfo.ccpa))
-        items.append(URLQueryItem(name: Constants.Privacy.coppaKey, value: DeviceInfo.coppa))
+        if let gdpr = signals.gdpr {
+            items.append(URLQueryItem(name: Constants.Privacy.gdprKey, value: gdpr))
+        }
+        if let gdprConsent = signals.gdprConsent {
+            items.append(URLQueryItem(name: Constants.Privacy.gdprConsentKey, value: gdprConsent))
+        }
+        if let usPrivacy = signals.usPrivacy {
+            items.append(URLQueryItem(name: Constants.Privacy.usPrivacyKey, value: usPrivacy))
+        }
+        if let ccpa = signals.ccpa {
+            items.append(URLQueryItem(name: Constants.Privacy.ccpaKey, value: ccpa))
+        }
+        items.append(URLQueryItem(name: Constants.Privacy.coppaKey, value: signals.coppa))
 
         return items
     }

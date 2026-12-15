@@ -26,7 +26,7 @@ public struct Constants {
     }
     
     public static let userAgentPrefix = "BidscubeSDK-iOS"
-    public static let sdkVersion = "1.2.13"
+    public static let sdkVersion = "1.2.14"
     
     public struct ErrorCodes {
         public static let invalidURL = -1
@@ -88,6 +88,10 @@ public struct Constants {
         public static let coppaKey = "coppa"
         public static let dntKey = "dnt"
         public static let ifaKey = "ifa"
+
+        public static let iabTCFConsentString = "IABTCF_TCString"
+        public static let iabTCFGdprApplies = "IABTCF_gdprApplies"
+        public static let iabUSPrivacyString = "IABUSPrivacy_String"
     }
     
     

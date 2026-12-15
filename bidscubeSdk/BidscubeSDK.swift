@@ -29,7 +29,6 @@ public final class BidscubeSDK {
     
     public static func initialize() {
         let config = SDKConfig.Builder()
-            .enableLogging(true)
             .enableDebugMode(false)
             .defaultAdTimeout(Constants.defaultTimeoutMs)
             .defaultAdPosition(Constants.defaultAdPosition)
@@ -122,6 +121,47 @@ public final class BidscubeSDK {
     
     public static func getConfiguration() -> SDKConfig? {
         return configuration
+    }
+
+    /// Whether GDPR applies. Maps to `gdpr` on subsequent ad requests.
+    public static func setGdpr(_ value: Bool?) {
+        configuration?.gdpr = value
+    }
+
+    /// Explicit GDPR user consent. `false` without a TCF string implies GDPR applies / no consent.
+    public static func setHasUserConsent(_ value: Bool?) {
+        configuration?.hasUserConsent = value
+    }
+
+    /// IAB TCF v2.2 string (`gdpr_consent`). Overrides `IABTCF_TCString` when non-empty.
+    public static func setGdprConsent(_ value: String?) {
+        configuration?.gdprConsent = trimmedOrNil(value)
+    }
+
+    /// IAB US Privacy string (`us_privacy`). Overrides `IABUSPrivacy_String` when non-empty.
+    public static func setUsPrivacy(_ value: String?) {
+        configuration?.usPrivacy = trimmedOrNil(value)
+    }
+
+    /// Explicit US "do not sell". Gates IDFA when `true`.
+    public static func setDoNotSell(_ value: Bool?) {
+        configuration?.doNotSell = value
+    }
+
+    /// COPPA / child-directed. Sent as `coppa=1` when `true`.
+    public static func setCoppa(_ value: Bool?) {
+        configuration?.coppa = value
+    }
+
+    /// Alias for ``setCoppa(_:)``.
+    public static func setIsAgeRestrictedUser(_ value: Bool?) {
+        configuration?.isAgeRestrictedUser = value
+    }
+
+    private static func trimmedOrNil(_ value: String?) -> String? {
+        guard let value else { return nil }
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
     }
 
     public static func cleanup() {
@@ -221,7 +261,8 @@ public final class BidscubeSDK {
             timeoutMs: timeout,
             debug: debug,
             ctaText: ctaText,
-            userId: config.userId
+            userId: config.userId,
+            config: config
         )
     }
     public static func showImageAd(_ placementId: String, _ callback: AdCallback?) {
@@ -238,7 +279,8 @@ public final class BidscubeSDK {
             timeoutMs: configuration?.defaultAdTimeoutMs ?? Constants.defaultTimeoutMs,
             debug: configuration?.enableDebugMode ?? false,
             includeSKAdNetworks: includeSKAdNetworks,
-            userId: configuration?.userId
+            userId: configuration?.userId,
+            config: configuration
         ) else {
             Logger.error("Failed to build URL for placementId: \(placementId)")
             callback?.onAdFailed(placementId, errorCode: Constants.ErrorCodes.invalidURL, errorMessage: Constants.ErrorMessages.failedToBuildURL)
@@ -411,7 +453,8 @@ public final class BidscubeSDK {
             timeoutMs: configuration?.defaultAdTimeoutMs ?? Constants.defaultTimeoutMs,
             debug: configuration?.enableDebugMode ?? false,
             includeSKAdNetworks: includeSKAdNetworks,
-            userId: configuration?.userId
+            userId: configuration?.userId,
+            config: configuration
         ) else {
             callback?.onAdFailed(placementId, errorCode: Constants.ErrorCodes.invalidURL, errorMessage: Constants.ErrorMessages.failedToBuildURL)
             return
