@@ -1,4 +1,4 @@
-import bidscubeSdk
+import bidinfluenceSdk
 import Foundation
 
 final class TestAdDelegate: AdCallback, ConsentCallback {

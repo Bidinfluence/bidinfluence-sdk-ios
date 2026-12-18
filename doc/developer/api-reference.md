@@ -1,8 +1,8 @@
-# API Reference — `BidscubeSDK`
+# API Reference — `BidinfluenceSDK`
 
-Complete reference for public static methods on `BidscubeSDK` (`bidscubeSdk/BidscubeSDK.swift`).
+Complete reference for public static methods on `BidinfluenceSDK` (`bidinfluenceSdk/BidinfluenceSDK.swift`).
 
-**SwiftUI extensions:** see `BidscubeSDK+SwiftUI.swift` at the end.
+**SwiftUI extensions:** see `BidinfluenceSDK+SwiftUI.swift` at the end.
 
 ---
 
@@ -171,7 +171,7 @@ The CMP UI helpers below remain a **placeholder** — they do not show a real UM
 | `debugInfoPlistStructure()` | Plist debug dump |
 | `getSKAdNetworkStatus()` | Status string |
 
-### `ConversionTracker` helpers (via BidscubeSDK wrappers)
+### `ConversionTracker` helpers (via BidinfluenceSDK wrappers)
 
 `trackAdImpression`, `trackAdClick`, `trackAppOpen`, `trackUserRegistration`, `trackFirstPurchase`, `trackSubscription`, `trackHighValuePurchase`, `trackRetention`, `trackEngagement`, `trackPremiumFeature`, `trackSocialShare`, `trackReferral`, `trackLoyaltyProgram`, `trackPremiumSubscription`
 
@@ -185,7 +185,7 @@ The CMP UI helpers below remain a **placeholder** — they do not show a real UM
 | `presentTestVideoInterstitialFromAdTag(from:adTagUrl:metadata:placementId:callback:)` | Live IMA ad tag |
 | `presentTestEndCardPreview(from:vastXML:metadata:placementId:callback:)` | End card only |
 
-### `BidscubeSDKVideoInterstitialQA`
+### `BidinfluenceSDKVideoInterstitialQA`
 
 | Constant | Description |
 |----------|-------------|
@@ -194,7 +194,7 @@ The CMP UI helpers below remain a **placeholder** — they do not show a real UM
 
 ---
 
-## SwiftUI (`BidscubeSDK+SwiftUI.swift`)
+## SwiftUI (`BidinfluenceSDK+SwiftUI.swift`)
 
 | Type | Description |
 |------|-------------|

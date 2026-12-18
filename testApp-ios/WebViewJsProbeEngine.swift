@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import WebKit
-import bidscubeSdk
+import bidinfluenceSdk
 
 /// QA matrix for banner WKWebView JS context (parity with Android `WebViewJsProbeQaActivity`).
 final class WebViewJsProbeEngine: NSObject {
@@ -56,7 +56,7 @@ final class WebViewJsProbeEngine: NSObject {
         activeWebView?.stopLoading()
         activeWebView?.navigationDelegate = nil
         if webViewOwnsConsoleBridge {
-            activeWebView?.configuration.userContentController.removeScriptMessageHandler(forName: "bidscubeProbeConsole")
+            activeWebView?.configuration.userContentController.removeScriptMessageHandler(forName: "bidinfluenceProbeConsole")
         }
         activeWebView?.removeFromSuperview()
         activeWebView = nil
@@ -235,7 +235,7 @@ final class WebViewJsProbeEngine: NSObject {
         let seed = """
         <html><body>
         <p>referrer seed page</p>
-        <script>console.log('[BidscubeProbe] seed href='+location.href+' referrer='+document.referrer);</script>
+        <script>console.log('[BidinfluenceProbe] seed href='+location.href+' referrer='+document.referrer);</script>
         </body></html>
         """
         webView.loadHTMLString(seed, baseURL: URL(string: "https://referrer.example/"))
@@ -296,10 +296,10 @@ final class WebViewJsProbeEngine: NSObject {
               naturalWidth: first.naturalWidth|0,
               naturalHeight: first.naturalHeight|0
             } : null;
-            console.log('[BidscubeProbe] document.referrer=' + referrer);
-            console.log('[BidscubeProbe] window.location.href=' + href);
-            console.log('[BidscubeProbe] hostname=' + hostname);
-            console.log('[BidscubeProbe] checkPixel=' + checkPixel);
+            console.log('[BidinfluenceProbe] document.referrer=' + referrer);
+            console.log('[BidinfluenceProbe] window.location.href=' + href);
+            console.log('[BidinfluenceProbe] hostname=' + hostname);
+            console.log('[BidinfluenceProbe] checkPixel=' + checkPixel);
             return JSON.stringify({
               href: href,
               referrer: referrer,
@@ -335,17 +335,17 @@ final class WebViewJsProbeEngine: NSObject {
 
     private func attachConsoleBridge(to configuration: WKWebViewConfiguration) {
         let controller = configuration.userContentController
-        controller.add(self, name: "bidscubeProbeConsole")
+        controller.add(self, name: "bidinfluenceProbeConsole")
         let bridge = """
         (function(){
-          if (window.__bidscubeProbeConsole) return;
-          window.__bidscubeProbeConsole = true;
+          if (window.__bidinfluenceProbeConsole) return;
+          window.__bidinfluenceProbeConsole = true;
           function relay(level, args){
             try {
               var msg = Array.prototype.slice.call(args).map(function(v){
                 return typeof v === 'object' ? JSON.stringify(v) : String(v);
               }).join(' ');
-              window.webkit.messageHandlers.bidscubeProbeConsole.postMessage(level + ': ' + msg);
+              window.webkit.messageHandlers.bidinfluenceProbeConsole.postMessage(level + ': ' + msg);
             } catch (e) {}
           }
           ['log','warn','error'].forEach(function(level){
@@ -405,9 +405,9 @@ extension WebViewJsProbeEngine: WKNavigationDelegate {
 
 extension WebViewJsProbeEngine: WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "bidscubeProbeConsole" else { return }
+        guard message.name == "bidinfluenceProbeConsole" else { return }
         let body = String(describing: message.body)
-        if body.contains("BidscubeProbe") || body.contains("referrer") || body.contains("location") {
+        if body.contains("BidinfluenceProbe") || body.contains("referrer") || body.contains("location") {
             log("console: \(body)")
         }
     }

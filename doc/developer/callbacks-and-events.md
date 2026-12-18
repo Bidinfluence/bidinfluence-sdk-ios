@@ -1,6 +1,6 @@
 # Callbacks & Events
 
-Reference for `AdCallback` and `ConsentCallback` (`bidscubeSdk/Core/Callbacks.swift`).
+Reference for `AdCallback` and `ConsentCallback` (`bidinfluenceSdk/Core/Callbacks.swift`).
 
 Optional methods have empty default implementations in `AdCallback` extension — implement only what you need.
 

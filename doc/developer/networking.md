@@ -1,6 +1,6 @@
 # Networking
 
-How the SDK communicates with the BidsCube SSP.
+How the SDK communicates with the Bidinfluence SSP.
 
 ---
 
@@ -16,7 +16,7 @@ Configured via `SDKConfig.Builder.baseURL(_:)` or `Constants.baseURL`.
 
 ## URLBuilder
 
-**File:** `bidscubeSdk/Networking/URLBuilder.swift`
+**File:** `bidinfluenceSdk/Networking/URLBuilder.swift`
 
 ### Common query parameters (all ad types)
 
@@ -50,7 +50,7 @@ When `SDKConfig.enableDebugMode == true`, additional debug query params may be a
 
 ## NetworkManager
 
-**File:** `bidscubeSdk/Networking/NetworkManager.swift`
+**File:** `bidinfluenceSdk/Networking/NetworkManager.swift`
 
 - Singleton with 30s timeout.
 - `get(url:completion:)` — primary method for `showImageAd` / `showNativeAd`.
@@ -65,7 +65,7 @@ Maps URLError and HTTP failures to SDK error codes for consistent `onAdFailed` r
 
 ## DeviceInfo
 
-**File:** `bidscubeSdk/Networking/DeviceInfo.swift`
+**File:** `bidinfluenceSdk/Networking/DeviceInfo.swift`
 
 Provides:
 - Bundle identifier, app name, version
@@ -88,12 +88,12 @@ Typical response fields:
 }
 ```
 
-- `position` → `BidscubeSDK.setResponseAdPosition`
+- `position` → `BidinfluenceSDK.setResponseAdPosition`
 - SKAdNetwork data may be embedded — processed by `SKAdNetworkManager`
 
 ### Video (VAST or wrapper)
 
-Video responses are normalized by `VideoAdPayloadResolver` (`bidscubeSdk/OpenRTB/`) and played through the existing IMA flow.
+Video responses are normalized by `VideoAdPayloadResolver` (`bidinfluenceSdk/OpenRTB/`) and played through the existing IMA flow.
 
 **Request:** the SDK still uses the legacy GET ad request flow (`c=v`, `m=xml`). This is **not** a full OpenRTB bid-request client yet.
 
@@ -148,7 +148,7 @@ Enable via `SDKConfig.enableLogging(true)`.
 ## Debugging tips
 
 ```swift
-if let url = BidscubeSDK.buildRequestURL(placementId: "xxx", adType: .video) {
+if let url = BidinfluenceSDK.buildRequestURL(placementId: "xxx", adType: .video) {
     print(url.absoluteString)
 }
 ```

@@ -18,9 +18,9 @@ struct MAXMediationTestView: View {
         NavigationView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("Bidscube MAX Test App")
+                    Text("Bidinfluence MAX Test App")
                         .font(.title2.weight(.semibold))
-                    Text("Use MAX ad unit IDs configured with custom network class `ALBidscubeMediationAdapter` and BidCube Placement ID in App ID.")
+                    Text("Use MAX ad unit IDs configured with custom network class `ALBidinfluenceMediationAdapter` and BidCube Placement ID in App ID.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
 

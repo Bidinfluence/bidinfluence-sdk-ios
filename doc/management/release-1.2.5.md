@@ -20,8 +20,8 @@
 
 ## Sign-off
 
-- [ ] `xcodebuild build -target bidscubeSdk`
-- [ ] `xcodebuild build -target bidscubeSdkTests`
+- [ ] `xcodebuild build -target BidinfluenceSDK`
+- [ ] `xcodebuild build -target bidinfluenceSdkTests`
 - [ ] Video interstitial QA (companion / no companion)
 - [ ] Legacy root `adm` + raw VAST still work
 - [ ] Podded OpenRTB fixture smoke test on staging placement

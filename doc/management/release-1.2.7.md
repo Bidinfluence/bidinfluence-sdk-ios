@@ -14,7 +14,7 @@
 
 ## Sign-off
 
-- [ ] `xcodebuild build -target bidscubeSdk`
+- [ ] `xcodebuild build -target BidinfluenceSDK`
 - [ ] Video interstitial: skip at 15s (or VAST offset)
 - [ ] Video interstitial with Companion: end card after video, no ✕ on end card
 - [ ] `autoClose(true)`: dismiss after complete/skip, no end card

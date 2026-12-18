@@ -33,7 +33,7 @@ Current limitation: composer uses the first URL slot and logs a warning. Prefer 
 |-------|-----|
 | `loadAd` before view laid out | Fixed: loads in `viewDidAppear` |
 | Inline VAST via wrong IMA API | Must use base64 data URI (not raw `adsResponse`) |
-| Invalid VAST / bad MediaFile URL | Check SSP response; test with `BidscubeSDKVideoInterstitialQA.vastWithPreview` |
+| Invalid VAST / bad MediaFile URL | Check SSP response; test with `BidinfluenceSDKVideoInterstitialQA.vastWithPreview` |
 | No network on simulator | Enable network; check ATS (all HTTPS) |
 
 ### Skip button doesn't work
@@ -103,7 +103,7 @@ Current limitation: composer uses the first URL slot and logs a warning. Prefer 
 
 ### `AppLovinSDK` not found (test app)
 
-- Build via **`bidscubeSdk.xcworkspace`**, not `.xcodeproj` alone.
+- Build via **`bidinfluenceSdk.xcworkspace`**, not `.xcodeproj` alone.
 - Run `pod install`.
 
 ### IMA module not found
@@ -138,11 +138,11 @@ let meta = VastMetadataParser.parse(vastXML)
 print(meta.previewImageUrl, meta.skipOffsetSeconds)
 ```
 
-Unit tests: `Tests/bidscubeSdkTests/VastMetadataParserTests.swift`
+Unit tests: `Tests/bidinfluenceSdkTests/VastMetadataParserTests.swift`
 
 Raw SSP response:
 ```swift
-print(BidscubeSDK.buildRequestURL(placementId: id, adType: .video)!)
+print(BidinfluenceSDK.buildRequestURL(placementId: id, adType: .video)!)
 ```
 
 ---
@@ -151,12 +151,12 @@ print(BidscubeSDK.buildRequestURL(placementId: id, adType: .video)!)
 
 Enable SDK logging:
 ```swift
-BidscubeSDK.initialize(config: SDKConfig.Builder().enableLogging(true).build())
+BidinfluenceSDK.initialize(config: SDKConfig.Builder().enableLogging(true).build())
 ```
 
 IMA legacy handler prints verbose logs when `enableDebugMode` — interstitial player uses `enableDebugMode = false`.
 
-Filter Xcode console: `BidscubeSDK`, `IMAVideoAdHandler`, `[TestAdDelegate]`
+Filter Xcode console: `BidinfluenceSDK`, `IMAVideoAdHandler`, `[TestAdDelegate]`
 
 ---
 

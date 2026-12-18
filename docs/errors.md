@@ -1,4 +1,4 @@
-# BidsCube iOS SDK — Error codes
+# Bidinfluence iOS SDK — Error codes
 
 Public error codes are defined in `Constants.ErrorCodes` and surfaced through `onAdFailed(placementId, errorCode, errorMessage)`.
 

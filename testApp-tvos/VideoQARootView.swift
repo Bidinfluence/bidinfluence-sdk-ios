@@ -8,7 +8,7 @@ struct VideoQARootView: View {
     var body: some View {
         NavigationView {
             VStack(alignment: .leading, spacing: 28) {
-                Text("BidsCube TV QA")
+                Text("Bidinfluence TV QA")
                     .font(.largeTitle.weight(.bold))
 
                 Text("Apple TV simulator · 4 publisher MP4s")

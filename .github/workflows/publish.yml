@@ -13,7 +13,7 @@ jobs:
   publish-cocoapods:
     name: Publish to CocoaPods
     runs-on: ubuntu-22.04
-    environment: bidscube_env
+    environment: bidinfluence
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -62,7 +62,7 @@ jobs:
             VERSION=${GITHUB_REF#refs/tags/v}
           else
             # For manual dispatch, use a default version or extract from git
-            VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.3")
+            VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "1.0.0")
             # Remove 'v' prefix if present
             VERSION=${VERSION#v}
           fi
@@ -72,7 +72,7 @@ jobs:
       - name: Update podspec version
         run: |
           # Update the version in podspec
-          sed -i "s|spec.version.*=.*|spec.version      = \"${{ steps.version.outputs.version }}\"|" bidscubeSdk.podspec
+          sed -i "s|spec.version.*=.*|spec.version      = \"${{ steps.version.outputs.version }}\"|" bidinfluenceSdk.podspec
           echo "Updated podspec version to ${{ steps.version.outputs.version }}"
           
       - name: Remove .swift-version file
@@ -93,7 +93,7 @@ jobs:
           gem install cocoapods
           
           # Check if the version exists in CocoaPods trunk
-          if pod search bidscubeSdk --simple | grep -q "bidscubeSdk ($VERSION)"; then
+          if pod search bidinfluenceSdk --simple | grep -q "bidinfluenceSdk ($VERSION)"; then
             echo "CocoaPods version $VERSION already exists"
             echo "skip_cocoapods=true" >> $GITHUB_OUTPUT
             echo "cocoapods_exists=true" >> $GITHUB_OUTPUT
@@ -106,20 +106,20 @@ jobs:
       - name: Update Constants.swift version
         run: |
           # Update SDK version in Constants.swift files
-          if [ -f "bidscubeSdk/Core/Constants.swift" ]; then
-            sed -i "s|public static let sdkVersion = \".*\"|public static let sdkVersion = \"${{ steps.version.outputs.version }}\"|" bidscubeSdk/Core/Constants.swift
-            echo "Updated bidscubeSdk/Core/Constants.swift"
+          if [ -f "bidinfluenceSdk/Core/Constants.swift" ]; then
+            sed -i "s|public static let sdkVersion = \".*\"|public static let sdkVersion = \"${{ steps.version.outputs.version }}\"|" bidinfluenceSdk/Core/Constants.swift
+            echo "Updated bidinfluenceSdk/Core/Constants.swift"
           fi
-          if [ -f "bidscubeSdk/Core/Constants.swift" ]; then
-            sed -i "s|public static let sdkVersion = \".*\"|public static let sdkVersion = \"${{ steps.version.outputs.version }}\"|" bidscubeSdk/Core/Constants.swift
-            echo "Updated bidscubeSdk/Core/Constants.swift"
+          if [ -f "bidinfluenceSdk/Core/Constants.swift" ]; then
+            sed -i "s|public static let sdkVersion = \".*\"|public static let sdkVersion = \"${{ steps.version.outputs.version }}\"|" bidinfluenceSdk/Core/Constants.swift
+            echo "Updated bidinfluenceSdk/Core/Constants.swift"
           fi
 
       - name: Validate podspec
         if: steps.check_cocoapods.outputs.skip_cocoapods == 'false'
         run: |
           gem install cocoapods
-          pod spec lint bidscubeSdk.podspec --allow-warnings
+          pod spec lint bidinfluenceSdk.podspec --allow-warnings
 
       - name: Setup Git
         if: steps.check_cocoapods.outputs.skip_cocoapods == 'false'
@@ -130,7 +130,7 @@ jobs:
       - name: Commit version changes
         if: steps.check_cocoapods.outputs.skip_cocoapods == 'false'
         run: |
-          git add bidscubeSdk.podspec
+          git add bidinfluenceSdk.podspec
           git commit -m "Bump version to ${{ steps.version.outputs.version }}" || echo "No changes to commit"
           # Skip pushing to avoid permission issues - the tag already contains the correct version
 
@@ -143,7 +143,7 @@ jobs:
           
           # Try to publish to CocoaPods and capture output
           echo "Attempting to publish to CocoaPods..."
-          if pod trunk push bidscubeSdk.podspec --allow-warnings 2>&1 | tee cocoapods_output.log; then
+          if pod trunk push bidinfluenceSdk.podspec --allow-warnings 2>&1 | tee cocoapods_output.log; then
             echo "✅ Successfully published to CocoaPods"
           else
             # Check if the error is due to duplicate entry
@@ -185,13 +185,13 @@ jobs:
             VERSION=${GITHUB_REF#refs/tags/v}
           else
             # For manual dispatch, use a default version or extract from git
-            VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.3")
+            VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "1.0.0")
             # Remove 'v' prefix if present
             VERSION=${VERSION#v}
           fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Extracted version: $VERSION"
-          git commit --amend --no-edit
+
       - name: Validate Package.swift
         run: |
           swift package resolve
@@ -214,7 +214,7 @@ jobs:
           commitish: ${{ github.sha }}
           release_name: Release ${{ steps.version.outputs.version }}
           body: |
-            ## Bidscube iOS SDK v${{ steps.version.outputs.version }}
+            ## Bidinfluence iOS SDK v${{ steps.version.outputs.version }}
             
             ### Changes
             - Automated release via GitHub Actions
@@ -223,12 +223,12 @@ jobs:
             
             #### Swift Package Manager
             ```swift
-            .package(url: "https://github.com/bidscube/bidscube-sdk-ios.git", from: "${{ steps.version.outputs.version }}")
+            .package(url: "https://github.com/Bidinfluence/bidinfluence-sdk-ios.git", from: "${{ steps.version.outputs.version }}")
             ```
             
             #### CocoaPods
             ```ruby
-            pod 'bidscubeSdk', '~> ${{ steps.version.outputs.version }}'
+            pod 'bidinfluenceSdk', '~> ${{ steps.version.outputs.version }}'
             ```
           draft: false
           prerelease: false
@@ -242,9 +242,9 @@ jobs:
       - name: Notify success
         run: |
           if [[ "${{ needs.publish-cocoapods.result }}" == "success" ]]; then
-            echo "✅ Successfully published bidscubeSdk v${{ github.ref_name }} to both CocoaPods and SPM!"
+            echo "✅ Successfully published bidinfluenceSdk v${{ github.ref_name }} to both CocoaPods and SPM!"
           elif [[ "${{ needs.publish-cocoapods.result }}" == "skipped" ]]; then
-            echo "✅ Successfully published bidscubeSdk v${{ github.ref_name }} to SPM! (CocoaPods version already existed)"
+            echo "✅ Successfully published bidinfluenceSdk v${{ github.ref_name }} to SPM! (CocoaPods version already existed)"
           else
-            echo "✅ Successfully published bidscubeSdk v${{ github.ref_name }} to SPM! (CocoaPods had duplicate entry - version already exists)"
+            echo "✅ Successfully published bidinfluenceSdk v${{ github.ref_name }} to SPM! (CocoaPods had duplicate entry - version already exists)"
           fi

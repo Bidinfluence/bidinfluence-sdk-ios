@@ -13,7 +13,7 @@
 
 ## Sign-off
 
-- [ ] `xcodebuild build -target bidscubeSdk`
+- [ ] `xcodebuild build -target BidinfluenceSDK`
 - [ ] Video interstitial smoke test on simulator
 - [ ] Verify ad request URL contains `user_id=` when configured
 

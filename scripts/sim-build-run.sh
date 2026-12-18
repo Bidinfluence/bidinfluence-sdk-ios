@@ -48,12 +48,12 @@ fi
 DEST="platform=iOS Simulator,id=${BOOTED_UDID}"
 DD="$ROOT/build/DerivedData-simrun"
 APP="$DD/Build/Products/Debug-iphonesimulator/testApp-ios.app"
-BUNDLE_ID="com.bidscube.ios.testApp"
+BUNDLE_ID="com.bidinfluence.ios.testApp"
 
 echo "→ Simulator UDID: $BOOTED_UDID"
 echo "→ Destination:    $DEST"
 
-xcodebuild -workspace bidscubeSdk.xcworkspace \
+xcodebuild -workspace bidinfluenceSdk.xcworkspace \
   -scheme testApp-ios \
   -configuration Debug \
   -derivedDataPath "$DD" \

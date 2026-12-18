@@ -1,5 +1,5 @@
 import SwiftUI
-import bidscubeSdk
+import bidinfluenceSdk
 
 struct VideoInterstitialTestView: View {
     private let delegate = TestAdDelegate()
@@ -52,7 +52,7 @@ struct VideoInterstitialTestView: View {
                         subtitle: "No skip · closes after video",
                         color: .orange
                     ) {
-                        present(vast: BidscubeSDKVideoInterstitialQA.vastWithoutPreview)
+                        present(vast: BidinfluenceSDKVideoInterstitialQA.vastWithoutPreview)
                     }
 
                     qaButton(
@@ -60,7 +60,7 @@ struct VideoInterstitialTestView: View {
                         subtitle: "Skip after 5s · end card with companion image",
                         color: .green
                     ) {
-                        present(vast: BidscubeSDKVideoInterstitialQA.vastWithPreview)
+                        present(vast: BidinfluenceSDKVideoInterstitialQA.vastWithPreview)
                     }
                 }
 
@@ -74,7 +74,7 @@ struct VideoInterstitialTestView: View {
                         subtitle: "No VAST companion · SDK default preview",
                         color: .purple
                     ) {
-                        presentEndCardPreview(vast: BidscubeSDKVideoInterstitialQA.vastWithoutPreview)
+                        presentEndCardPreview(vast: BidinfluenceSDKVideoInterstitialQA.vastWithoutPreview)
                     }
 
                     qaButton(
@@ -82,7 +82,7 @@ struct VideoInterstitialTestView: View {
                         subtitle: "From VAST StaticResource · google.com",
                         color: .blue
                     ) {
-                        presentEndCardPreview(vast: BidscubeSDKVideoInterstitialQA.vastWithPreview)
+                        presentEndCardPreview(vast: BidinfluenceSDKVideoInterstitialQA.vastWithPreview)
                     }
                 }
             }
@@ -138,7 +138,7 @@ struct VideoInterstitialTestView: View {
 
     private func presentInterstitial(vast: String) {
         guard let host = presenter() else { return }
-        BidscubeSDK.presentTestVideoInterstitial(from: host, vastXML: vast, callback: delegate)
+        BidinfluenceSDK.presentTestVideoInterstitial(from: host, vastXML: vast, callback: delegate)
     }
 
     private func presentRewarded(vast: String) {
@@ -153,6 +153,6 @@ struct VideoInterstitialTestView: View {
 
     private func presentEndCardPreview(vast: String) {
         guard let host = presenter() else { return }
-        BidscubeSDK.presentTestEndCardPreview(from: host, vastXML: vast, callback: delegate)
+        BidinfluenceSDK.presentTestEndCardPreview(from: host, vastXML: vast, callback: delegate)
     }
 }

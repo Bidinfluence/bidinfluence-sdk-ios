@@ -191,7 +191,7 @@ Set `openRtbPodMetadataEnabled(false)` to skip OpenRTB pod logic. Legacy root `a
 | `OpenRTBVideoObjectParserTests.swift` | Video object parser |
 | `OpenRTBTestFixtures.swift` | Shared fixtures |
 
-Run: `xcodebuild build -target bidscubeSdkTests` (simulator tests require a configured simulator).
+Run: `xcodebuild build -target bidinfluenceSdkTests` (simulator tests require a configured simulator).
 
 ---
 
@@ -200,5 +200,5 @@ Run: `xcodebuild build -target bidscubeSdkTests` (simulator tests require a conf
 - [networking.md](networking.md) — GET request params
 - [video-interstitial.md](video-interstitial.md) — IMA presentation
 - [troubleshooting.md](troubleshooting.md) — OpenRTB JSON / pod order issues
-- DocC: `bidscubeSdk/bidscubeSdk.docc/OpenRTB-2.6-Podded-Video.md`
+- DocC: `bidinfluenceSdk/bidinfluenceSdk.docc/OpenRTB-2.6-Podded-Video.md`
 - Public: [README.md](../../README.md)

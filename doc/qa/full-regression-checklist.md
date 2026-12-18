@@ -1,6 +1,6 @@
 # Full Regression Checklist
 
-Pre-release manual regression for BidsCube iOS SDK. Complement with unit tests and CI build.
+Pre-release manual regression for Bidinfluence iOS SDK. Complement with unit tests and CI build.
 
 **Version under test:** __________  
 **Tester:** __________  
@@ -12,17 +12,17 @@ Pre-release manual regression for BidsCube iOS SDK. Complement with unit tests a
 ## Build & smoke
 
 - [ ] `pod install` succeeds
-- [ ] `bidscubeSdk` scheme builds Debug + Release
+- [ ] `bidinfluenceSdk` scheme builds Debug + Release
 - [ ] `testApp-ios` scheme builds
-- [ ] `pod spec lint bidscubeSdk.podspec --allow-warnings` passes
+- [ ] `pod spec lint bidinfluenceSdk.podspec --allow-warnings` passes
 - [ ] SDK version in app matches release (`Constants.sdkVersion`)
 
 ---
 
 ## Initialization
 
-- [ ] `BidscubeSDK.initialize()` without crash
-- [ ] `BidscubeSDK.isInitialized()` returns true
+- [ ] `BidinfluenceSDK.initialize()` without crash
+- [ ] `BidinfluenceSDK.isInitialized()` returns true
 - [ ] Second initialize is safe (no crash)
 - [ ] `cleanup()` resets state
 

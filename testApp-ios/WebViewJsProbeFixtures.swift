@@ -80,8 +80,8 @@ enum WebViewJsProbeFixtures {
           newImg.setAttribute('width', '1');
           var wrap = document.getElementById('wrapper_f5a3165ae94c7d5d5daad47cbe4ce42c');
           if (wrap) { wrap.appendChild(newImg); }
-          console.log('[BidscubeProbe] dsp check hostname=' + hostname);
-          console.log('[BidscubeProbe] dsp checkPixel=' + checkUrl);
+          console.log('[BidinfluenceProbe] dsp check hostname=' + hostname);
+          console.log('[BidinfluenceProbe] dsp checkPixel=' + checkUrl);
         })();
         </script>
         """

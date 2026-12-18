@@ -1,5 +1,5 @@
 import UIKit
-import bidscubeSdk
+import bidinfluenceSdk
 
 /// Fullscreen host that plays inline VAST through the rewarded IMA path (`onUserRewarded` after COMPLETE).
 final class TestRewardedHostViewController: UIViewController {

@@ -28,7 +28,7 @@ The video interstitial module was introduced in 1.2.4 and is still used in **1.2
 ```mermaid
 sequenceDiagram
     participant App
-    participant SDK as BidscubeSDK
+    participant SDK as BidinfluenceSDK
     participant Pres as VideoInterstitialPresenter
     participant SSP
     participant VC as VideoInterstitialViewController
@@ -195,21 +195,21 @@ Actions:
 
 Public QA access:
 ```swift
-BidscubeSDKVideoInterstitialQA.vastWithoutPreview
-BidscubeSDKVideoInterstitialQA.vastWithPreview
+BidinfluenceSDKVideoInterstitialQA.vastWithoutPreview
+BidinfluenceSDKVideoInterstitialQA.vastWithPreview
 ```
 
 ---
 
 ## Unit tests
 
-`Tests/bidscubeSdkTests/VastMetadataParserTests.swift`:
+`Tests/bidinfluenceSdkTests/VastMetadataParserTests.swift`:
 - Companion parsing
 - Skip without companion = 0
 - QA fixture expectations
 - Duration format parsing
 
-Run via Xcode test action on `bidscubeSdkTests` target (when configured in scheme).
+Run via Xcode test action on `bidinfluenceSdkTests` target (when configured in scheme).
 
 ---
 

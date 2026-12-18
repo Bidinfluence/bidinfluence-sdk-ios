@@ -7,7 +7,7 @@
 
 ## Highlights
 
-- **Privacy manifest** — `bidscubeSdk/PrivacyInfo.xcprivacy` in SPM resources and CocoaPods `resource_bundles`.
+- **Privacy manifest** — `bidinfluenceSdk/PrivacyInfo.xcprivacy` in SPM resources and CocoaPods `resource_bundles`.
 - **ATT / IDFA** — authorized tracking only; zero UUID when denied; COPPA gate in `DeviceInfo`.
 - **noFill** — HTTP 204 / empty body → `NetworkError.noFill` (**-9**); banner/image callbacks propagate `errorCode`.
 - **WKWebView** — `deinit` / `cleanup()` stops loading and clears delegates on ad views.
@@ -15,7 +15,7 @@
 
 ## Sign-off
 
-- [ ] `pod lib lint bidscubeSdk.podspec --allow-warnings`
+- [ ] `pod lib lint bidinfluenceSdk.podspec --allow-warnings`
 - [ ] `xcodebuild test` — `NetworkManagerTests`, `WebViewLifecycleTests`
 - [ ] ATT off/on on device; verify `ifa` in request logs
 - [ ] SSP 204 → `onAdFailed` with code -9

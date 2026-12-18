@@ -10,7 +10,7 @@ Internal reference for attribution and privacy stubs.
 
 SKAdNetwork is initialized when:
 ```swift
-BidscubeSDK.initialize(config: SDKConfig.Builder()
+BidinfluenceSDK.initialize(config: SDKConfig.Builder()
     .enableSKAdNetwork(true)
     ...
     .build())
@@ -20,7 +20,7 @@ Default `initialize()` enables SKAdNetwork with conversion value `1`.
 
 ### Manager
 
-**File:** `bidscubeSdk/Core/SKAdNetworkManager.swift`
+**File:** `bidinfluenceSdk/Core/SKAdNetworkManager.swift`
 
 | Capability | Description |
 |------------|-------------|
@@ -31,7 +31,7 @@ Default `initialize()` enables SKAdNetwork with conversion value `1`.
 
 ### Conversion tracking
 
-**File:** `bidscubeSdk/Core/ConversionTracker.swift`
+**File:** `bidinfluenceSdk/Core/ConversionTracker.swift`
 
 Predefined values (examples):
 - Ad impression: +1
@@ -39,7 +39,7 @@ Predefined values (examples):
 - First purchase: +10
 - Subscription: +15
 
-Exposed via `BidscubeSDK.trackAdImpression()`, `trackFirstPurchase()`, etc.
+Exposed via `BidinfluenceSDK.trackAdImpression()`, `trackFirstPurchase()`, etc.
 
 ### In ad requests
 
@@ -51,13 +51,13 @@ Image/native responses may contain SKAdNetwork signature JSON — parsed and log
 
 Host app must include **`SKAdNetworkItems`** in Info.plist with all required network IDs. SDK reads publisher plist, not its own.
 
-Debug: `BidscubeSDK.debugInfoPlistStructure()`
+Debug: `BidinfluenceSDK.debugInfoPlistStructure()`
 
 ---
 
 ## Consent
 
-**Files:** `ConsentManager.swift`, `SDKConfig.swift`, `BidscubeSDK.swift`
+**Files:** `ConsentManager.swift`, `SDKConfig.swift`, `BidinfluenceSDK.swift`
 
 The SDK does **not** present a CMP. It reads IAB strings that Google UMP, AppLovin MAX, and other CMPs write to `UserDefaults.standard` on **every** ad request, and applies optional `SDKConfig` overrides (explicit values win).
 
@@ -71,7 +71,7 @@ Do not use a custom `UserDefaults` suite. UMP/MAX write here:
 | `IABTCF_gdprApplies` | `Int` / `NSNumber` / `Bool` via `object(forKey:)` | `gdpr` `"1"` / `"0"` |
 | `IABUSPrivacy_String` | `String?` | `us_privacy` |
 
-### Public overrides (`SDKConfig` / `BidscubeSDK`)
+### Public overrides (`SDKConfig` / `BidinfluenceSDK`)
 
 Mutable after `initialize`, before `loadAd`:
 
@@ -122,7 +122,7 @@ Source: `UserDefaults.standard` IAB keys, then `SDKConfig` overrides.
 ## Testing
 
 Internal views (may be excluded from framework build):
-- `bidscubeSdk/Tests/SKAdNetworkTestView.swift`
-- `bidscubeSdk/Tests/ConsentTestView.swift`
+- `bidinfluenceSdk/Tests/SKAdNetworkTestView.swift`
+- `bidinfluenceSdk/Tests/ConsentTestView.swift`
 
-Test app calls `BidscubeSDK.requestConsentInfoUpdate(callback:)` in `TestAppRootView`.
+Test app calls `BidinfluenceSDK.requestConsentInfoUpdate(callback:)` in `TestAppRootView`.

@@ -1,4 +1,4 @@
-# Product Overview — BidsCube iOS SDK
+# Product Overview — Bidinfluence iOS SDK
 
 Document for product managers, project managers, and leadership.
 
@@ -6,7 +6,7 @@ Document for product managers, project managers, and leadership.
 
 ## Executive summary
 
-The **BidsCube iOS SDK** (`bidscubeSdk`) enables mobile apps to monetize through BidsCube's SSP. Publishers integrate a single library to display **banners**, **image ads**, **native ads**, and **video ads** (VAST via Google IMA).
+The **Bidinfluence iOS SDK** (`BidinfluenceSDK`) enables mobile apps to monetize through Bidinfluence's SSP. Publishers integrate a single library to display **banners**, **image ads**, **native ads**, and **video ads** (VAST via Google IMA).
 
 **Current version:** 1.2.5  
 **Distribution:** Swift Package Manager, CocoaPods; AppLovin MAX via separately distributed mediation adapter  
@@ -130,13 +130,13 @@ Product should not promise rewarded grants on interstitial API.
 
 ### Direct SDK integration
 
-Publishers add SPM or CocoaPods dependency on `bidscubeSdk`.
+Publishers add SPM or CocoaPods dependency on `BidinfluenceSDK`.
 
 ### AppLovin MAX mediation
 
 AppLovin MAX mediation adapter is **distributed separately**. It is not part of this SDK source package unless the adapter module/podspec is included in the repository.
 
-If integrating through AppLovin MAX, use the separately distributed Bidscube MAX mediation adapter. Do not add a duplicate direct `bidscubeSdk` dependency if the adapter already pulls the SDK transitively.
+If integrating through AppLovin MAX, use the separately distributed Bidinfluence MAX mediation adapter. Do not add a duplicate direct `BidinfluenceSDK` dependency if the adapter already pulls the SDK transitively.
 
 ### Versioning policy
 
@@ -184,7 +184,7 @@ Sign-off checklist: [release-1.2.5.md](release-1.2.5.md), [release-1.2.4.md](rel
 | **VAST** | Video ad serving template (XML) |
 | **IMA** | Google Interactive Media Ads SDK (video playback) |
 | **Companion** | Static image in VAST shown on end card |
-| **Placement ID** | BidsCube identifier for ad slot |
+| **Placement ID** | Bidinfluence identifier for ad slot |
 | **SSP** | Supply-side platform (`ssp-bcc-ads.com`) |
 | **End card** | Post-video preview screen |
 | **SKAdNetwork** | Apple install attribution framework |

@@ -1,6 +1,6 @@
 # Integration Guide — Host Applications
 
-How publisher apps integrate the BidsCube iOS SDK. For internal team supporting clients.
+How publisher apps integrate the Bidinfluence iOS SDK. For internal team supporting clients.
 
 ---
 
@@ -9,11 +9,11 @@ How publisher apps integrate the BidsCube iOS SDK. For internal team supporting 
 ### Swift Package Manager (recommended)
 
 ```
-https://github.com/bidscube/bidscube-sdk-ios.git
-Version: 1.2.5 (or from: "1.2.5")
+https://github.com/Bidinfluence/bidinfluence-sdk-ios.git
+Version: 1.0.0 (or from: "1.0.0")
 ```
 
-Product name: **`bidscubeSdk`**. SPM also resolves **GoogleInteractiveMediaAds** from **3.19.0**.
+Product name: **`bidinfluenceSdk`**. Call `BidinfluenceSDK` after `import bidinfluenceSdk`. SPM also resolves **GoogleInteractiveMediaAds** from **3.19.0**.
 
 ### CocoaPods
 
@@ -22,13 +22,13 @@ platform :ios, '13.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'bidscubeSdk', '~> 1.2.5'
+  pod 'bidinfluenceSdk', '~> 1.0.0'
 end
 ```
 
 ### AppLovin MAX
 
-If integrating through AppLovin MAX, use the separately distributed Bidscube MAX mediation adapter. Do not add a duplicate direct `bidscubeSdk` dependency if the adapter already pulls the SDK transitively.
+If integrating through AppLovin MAX, use a separately published Bidinfluence MAX mediation adapter. Do not add a duplicate direct `bidinfluenceSdk` dependency if the adapter already pulls the SDK transitively.
 
 The AppLovin MAX adapter is **not** part of this SDK source package.
 
@@ -37,18 +37,18 @@ The AppLovin MAX adapter is **not** part of this SDK source package.
 ## Minimum integration
 
 ```swift
-import bidscubeSdk
+import bidinfluenceSdk
 
 // AppDelegate or @main App init
-BidscubeSDK.initialize()
+BidinfluenceSDK.initialize()
 
 // Optional consent stub
-BidscubeSDK.requestConsentInfoUpdate(callback: myConsentDelegate)
+BidinfluenceSDK.requestConsentInfoUpdate(callback: myConsentDelegate)
 ```
 
 ---
 
-## OpenRTB podded video responses (1.2.5)
+## OpenRTB podded video responses
 
 The SDK supports **OpenRTB 2.6-style podded video response parsing** (response-side only). Ad requests remain legacy GET; the server may return JSON with `bids[]`, `seatbid[].bid[]`, or pod metadata under `openrtb.video`.
 
@@ -74,7 +74,7 @@ final class MyAds: AdCallback {
 }
 
 // From UIViewController on screen
-BidscubeSDK.showInterstitialVideoAd(
+BidinfluenceSDK.showInterstitialVideoAd(
     "placement-id",
     from: self,
     callback: myAds
@@ -94,7 +94,7 @@ struct ContentView: View {
     var body: some View {
         Button("Show Ad") {
             guard let vc = UIApplication.shared.topViewController else { return }
-            BidscubeSDK.showInterstitialVideoAd("id", from: vc, callback: delegate)
+            BidinfluenceSDK.showInterstitialVideoAd("id", from: vc, callback: delegate)
         }
     }
 }
@@ -103,7 +103,7 @@ struct ContentView: View {
 Or embed inline:
 
 ```swift
-BidscubeSDK.getInterstitialVideoAdView("id", callback)
+BidinfluenceSDK.getInterstitialVideoAdView("id", callback)
     .frame(height: 300)
 ```
 
@@ -113,10 +113,10 @@ BidscubeSDK.getInterstitialVideoAdView("id", callback)
 
 | Need | API |
 |------|-----|
-| Footer banner | `BidscubeSDK.showFooterBanner(...)` |
-| Native in feed | `BidscubeSDK.getNativeAdView(...)` |
-| Fullscreen image | `BidscubeSDK.presentImageAd(...)` |
-| Rewarded video | `BidscubeSDK.showRewardedVideoAd(...)` |
+| Footer banner | `BidinfluenceSDK.showFooterBanner(...)` |
+| Native in feed | `BidinfluenceSDK.getNativeAdView(...)` |
+| Fullscreen image | `BidinfluenceSDK.presentImageAd(...)` |
+| Rewarded video | `BidinfluenceSDK.showRewardedVideoAd(...)` |
 
 See [api-reference.md](api-reference.md).
 
@@ -135,7 +135,7 @@ let config = SDKConfig.Builder()
     .videoPodDurationValidationMode(.lenient)
     .build()
 
-BidscubeSDK.initialize(config: config)
+BidinfluenceSDK.initialize(config: config)
 ```
 
 ---
@@ -197,7 +197,7 @@ Add `NSUserTrackingUsageDescription` if using IDFA in requests.
 
 ## Support escalation
 
-1. Get placement ID + SDK version (`Constants.sdkVersion`, currently **1.2.5**).
+1. Get placement ID + SDK version (`Constants.sdkVersion`, currently **1.0.0**).
 2. Reproduce with test fixtures if client VAST unknown.
 3. Check [troubleshooting.md](troubleshooting.md).
 4. Escalate to iOS team with callback log + VAST sample.

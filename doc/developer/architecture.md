@@ -1,6 +1,6 @@
 # Architecture
 
-System design of the BidsCube iOS SDK (v1.2.5).
+System design of the Bidinfluence iOS SDK (v1.0.0).
 
 ---
 
@@ -12,8 +12,8 @@ flowchart TB
         APP[App UI]
     end
 
-    subgraph SDK [bidscubeSdk]
-        FACADE[BidscubeSDK]
+    subgraph SDK [BidinfluenceSDK]
+        FACADE[BidinfluenceSDK]
         URL[URLBuilder]
         NET[NetworkManager]
 
@@ -56,7 +56,7 @@ flowchart TB
 
 | Layer | Responsibility |
 |-------|----------------|
-| **Facade** | `BidscubeSDK` — public API, config, banner registry |
+| **Facade** | `BidinfluenceSDK` — public API, config, banner registry |
 | **Presentation** | View controllers, SwiftUI wrappers, presenters |
 | **Ad views** | Format-specific rendering (WebView, native layout, IMA) |
 | **Networking** | URL building, HTTP, device info |
@@ -134,7 +134,7 @@ idle → loading → playing → skippable* → completed|skipped → showingEnd
 | IMA delegate events | Main (IMA guarantees) |
 | Banner delayed callbacks | Main (`asyncAfter 1s`) |
 
-Use `createOnMainThread` in BidscubeSDK for view factory methods.
+Use `createOnMainThread` in BidinfluenceSDK for view factory methods.
 
 ---
 
@@ -143,7 +143,7 @@ Use `createOnMainThread` in BidscubeSDK for view factory methods.
 - `AdCallback` is **weak** — host must retain delegate.
 - `IMAVideoInterstitialPlayer.destroy()` on dismiss / end phase.
 - `AdViewController` tears down video on dismiss via `VideoAdView.finalizeDismissalFromFullscreenHost`.
-- `BidscubeSDK.cleanup()` removes banner references.
+- `BidinfluenceSDK.cleanup()` removes banner references.
 
 ---
 
@@ -177,8 +177,8 @@ Integrators on iOS 13 use SPM/Pods metadata. Internal Xcode project may use iOS 
 |------|----------|
 | Custom render | Implement `onAdRenderOverride` |
 | Custom end card metadata | Extend server + `VideoInterstitialMetadata` |
-| New ad format | New view + BidscubeSDK methods + URLBuilder |
-| Consent | Host CMP writes IAB keys to `UserDefaults.standard`; optional `SDKConfig` / `BidscubeSDK.set*` overrides; CMP UI helpers remain stubs |
+| New ad format | New view + BidinfluenceSDK methods + URLBuilder |
+| Consent | Host CMP writes IAB keys to `UserDefaults.standard`; optional `SDKConfig` / `BidinfluenceSDK.set*` overrides; CMP UI helpers remain stubs |
 
 ---
 

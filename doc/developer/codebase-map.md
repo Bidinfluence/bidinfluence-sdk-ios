@@ -1,18 +1,18 @@
 # Codebase Map
 
-Complete map of the `bidscubeSdk` module and supporting repo files.
+Complete map of the `bidinfluenceSdk` module and supporting repo files.
 
 ## Root entry points
 
 | File | Description |
 |------|-------------|
-| `bidscubeSdk/BidscubeSDK.swift` | **Main public façade** — all static SDK methods |
-| `bidscubeSdk/BidscubeSDK+SwiftUI.swift` | SwiftUI wrappers (`IMAVideoAdView`, `AdViewControllerView`) |
-| `bidscubeSdk/bidscubeSdk.h` | Obj-C header (minimal) |
+| `bidinfluenceSdk/BidinfluenceSDK.swift` | **Main public façade** — all static SDK methods |
+| `bidinfluenceSdk/BidinfluenceSDK+SwiftUI.swift` | SwiftUI wrappers (`IMAVideoAdView`, `AdViewControllerView`) |
+| `bidinfluenceSdk/bidinfluenceSdk.h` | Obj-C header (minimal) |
 
 ---
 
-## Core (`bidscubeSdk/Core/`)
+## Core (`bidinfluenceSdk/Core/`)
 
 | File | Public | Description |
 |------|--------|-------------|
@@ -31,7 +31,7 @@ Complete map of the `bidscubeSdk` module and supporting repo files.
 
 ---
 
-## Networking (`bidscubeSdk/Networking/`)
+## Networking (`bidinfluenceSdk/Networking/`)
 
 | File | Description |
 |------|-------------|
@@ -41,7 +41,7 @@ Complete map of the `bidscubeSdk` module and supporting repo files.
 
 ---
 
-## OpenRTB — podded video (`bidscubeSdk/OpenRTB/`)
+## OpenRTB — podded video (`bidinfluenceSdk/OpenRTB/`)
 
 | File | Description |
 |------|-------------|
@@ -58,7 +58,7 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 
 ---
 
-## Views — general ads (`bidscubeSdk/Views/`)
+## Views — general ads (`bidinfluenceSdk/Views/`)
 
 | File | Description |
 |------|-------------|
@@ -75,7 +75,7 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 
 ---
 
-## Views — Video Interstitial module (`bidscubeSdk/Views/VideoInterstitial/`)
+## Views — Video Interstitial module (`bidinfluenceSdk/Views/VideoInterstitial/`)
 
 | File | Description |
 |------|-------------|
@@ -91,7 +91,7 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 
 ---
 
-## Logger (`bidscubeSdk/Logger/`)
+## Logger (`bidinfluenceSdk/Logger/`)
 
 | File | Description |
 |------|-------------|
@@ -103,8 +103,8 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 
 | Path | Description |
 |------|-------------|
-| `bidscubeSdk/Controller/` | UIKit test controllers |
-| `bidscubeSdk/Tests/` | ConsentTestView, SKAdNetworkTestView, etc. |
+| `bidinfluenceSdk/Controller/` | UIKit test controllers |
+| `bidinfluenceSdk/Tests/` | ConsentTestView, SKAdNetworkTestView, etc. |
 
 ---
 
@@ -121,7 +121,7 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 
 ---
 
-## Unit tests (`Tests/bidscubeSdkTests/`)
+## Unit tests (`Tests/bidinfluenceSdkTests/`)
 
 | File | Description |
 |------|-------------|
@@ -134,9 +134,9 @@ Public config enums: `Core/OpenRTBPodConfig.swift`. See [openrtb-podded-video.md
 | File | Description |
 |------|-------------|
 | `Package.swift` | SPM: iOS 13+, IMA from Google SPM |
-| `bidscubeSdk.podspec` | CocoaPods spec; version must match `Constants.sdkVersion` and the release tag |
+| `bidinfluenceSdk.podspec` | CocoaPods spec; version must match `Constants.sdkVersion` and the release tag |
 | `Podfile` | Test app dependencies |
-| `bidscubeSdk.xcodeproj/project.pbxproj` | Targets, exclusions, IMA SPM link |
+| `bidinfluenceSdk.xcodeproj/project.pbxproj` | Targets, exclusions, IMA SPM link |
 | `.github/workflows/publish.yml` | Tag-triggered CocoaPods + GitHub Release |
 
 ---

@@ -2,7 +2,7 @@
 
 ## Environment
 
-- App: **`testApp-ios`** (workspace `bidscubeSdk.xcworkspace`)
+- App: **`testApp-ios`** (workspace `bidinfluenceSdk.xcworkspace`)
 - Tab: **Video Interstitial**
 - Simulator or device with network (video URLs are remote)
 
@@ -10,8 +10,8 @@
 
 | Button | Fixture | Expected |
 |--------|---------|----------|
-| Case 1: VAST without preview | `BidscubeSDKVideoInterstitialQA.vastWithoutPreview` | Doordash burger video |
-| Case 2: VAST with preview | `BidscubeSDKVideoInterstitialQA.vastWithPreview` | Big Buck Bunny + companion image |
+| Case 1: VAST without preview | `BidinfluenceSDKVideoInterstitialQA.vastWithoutPreview` | Doordash burger video |
+| Case 2: VAST with preview | `BidinfluenceSDKVideoInterstitialQA.vastWithPreview` | Big Buck Bunny + companion image |
 | Preview: default fallback | `vastWithoutPreview` (preview-only API) | End card with SDK default image — **QA layout only** |
 | Preview: parsed companion | `vastWithPreview` (preview-only API) | End card with gstatic companion image |
 
@@ -115,7 +115,7 @@
 ## Regression checklist (release gate)
 
 - [ ] TC-1 through TC-5 pass on latest iOS simulator
-- [ ] `bidscubeSdk` scheme builds Release
+- [ ] `bidinfluenceSdk` scheme builds Release
 - [ ] Rewarded ad (`showRewardedVideoAd`) still works (legacy path)
 - [ ] No duplicate `onAdClosed` on dismiss
 

@@ -7,14 +7,14 @@ Internal QA application for manual SDK testing.
 ## Setup
 
 ```bash
-cd bidscube-sdk-ios
+cd bidinfluence-sdk-ios
 pod install
-open bidscubeSdk.xcworkspace
+open bidinfluenceSdk.xcworkspace
 ```
 
 Select scheme **`testApp-ios`**, run on simulator or device.
 
-**Bundle ID:** `com.bidscube.ios.testApp`
+**Bundle ID:** `com.bidinfluence.ios.testApp`
 
 ---
 
@@ -23,7 +23,7 @@ Select scheme **`testApp-ios`**, run on simulator or device.
 | File | Role |
 |------|------|
 | `testApp_iosApp.swift` | `@main` entry; optional AppLovin MAX init via runtime reflection |
-| `TestAppRootView.swift` | TabView root; calls `BidscubeSDK.initialize()` + consent update |
+| `TestAppRootView.swift` | TabView root; calls `BidinfluenceSDK.initialize()` + consent update |
 | `VideoInterstitialTestView.swift` | Video interstitial QA buttons |
 | `TestAdDelegate.swift` | Logs all callbacks to console |
 | `MAXTestView.swift` | AppLovin mediation tests (requires Pods) |
@@ -88,7 +88,7 @@ If buttons do nothing, check window/scene availability (iOS 15+ multi-window edg
 ## Adding new QA scenarios
 
 1. Add fixture to `VideoInterstitialTestVAST.swift` (SDK).
-2. Expose via `BidscubeSDKVideoInterstitialQA` if needed publicly for test app.
+2. Expose via `BidinfluenceSDKVideoInterstitialQA` if needed publicly for test app.
 3. Add button in `VideoInterstitialTestView.swift`.
 4. Document in [video-interstitial-qa.md](video-interstitial-qa.md).
 

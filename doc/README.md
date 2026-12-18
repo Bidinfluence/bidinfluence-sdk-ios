@@ -1,18 +1,18 @@
-# BidsCube iOS SDK — Documentation
+# Bidinfluence iOS SDK — Documentation
 
-**Repository:** `bidscube-sdk-ios`  
-**Package:** `bidscubeSdk`  
-**Current version:** 1.2.14  
+**Repository:** `bidinfluence-sdk-ios`  
+**Package:** `bidinfluenceSdk`  
+**Current version:** 1.0.0  
 **Minimum iOS:** 13.0  
 
-Ця папка містить **внутрішню та інтеграційну** документацію для команди BidsCube (інженери, QA, продукт, реліз).
+Ця папка містить **внутрішню та інтеграційну** документацію для команди Bidinfluence (інженери, QA, продукт, реліз).
 
 Публічна документація для інтеграторів:
 
 | Location | Audience |
 |----------|----------|
 | [`README.md`](../README.md) | Publishers — quick start, installation |
-| [`bidscubeSdk/bidscubeSdk.docc/`](../bidscubeSdk/bidscubeSdk.docc/) | DocC — structured API docs in Xcode |
+| [`bidinfluenceSdk/bidinfluenceSdk.docc/`](../bidinfluenceSdk/bidinfluenceSdk.docc/) | DocC — structured API docs in Xcode |
 
 ---
 
@@ -50,7 +50,7 @@
 | [team-onboarding.md](developer/team-onboarding.md) | Local setup, schemes, day-one workflow |
 | [architecture.md](developer/architecture.md) | System design, dual video paths, data flow |
 | [codebase-map.md](developer/codebase-map.md) | Major files and folders |
-| [api-reference.md](developer/api-reference.md) | Complete `BidscubeSDK` public API |
+| [api-reference.md](developer/api-reference.md) | Complete `BidinfluenceSDK` public API |
 | [callbacks-and-events.md](developer/callbacks-and-events.md) | Callback ordering and pitfalls |
 | [ad-formats.md](developer/ad-formats.md) | Banner, image, native, video |
 | [networking.md](developer/networking.md) | URLBuilder, GET flow, response parsing |
@@ -83,7 +83,7 @@
 | OpenRTB | Response-side pod parsing only — **no POST bid client** |
 | Video interstitial | `showInterstitialVideoAd` → `VideoInterstitialPresenter` |
 | Rewarded video | `showRewardedVideoAd` → `AdViewController` / `VideoAdView` |
-| Git release tag | `v1.2.14` |
+| Git release tag | `v1.0.0` |
 | CI | `.github/workflows/publish.yml` on tag push |
 
 ---
@@ -93,11 +93,11 @@
 Do **not** use non-existent APIs such as `showSkippableVideoAd(_:cta:callback:)`.
 
 ```swift
-BidscubeSDK.initialize(config: config)
-BidscubeSDK.showImageAd("placement_id", callback)
-BidscubeSDK.showInterstitialVideoAd("placement_id", from: viewController, callback: callback)
-BidscubeSDK.showRewardedVideoAd("placement_id", from: viewController, callback: callback)
-BidscubeSDK.getBannerAdView("placement_id", position: .header, callback: callback)
+BidinfluenceSDK.initialize(config: config)
+BidinfluenceSDK.showImageAd("placement_id", callback)
+BidinfluenceSDK.showInterstitialVideoAd("placement_id", from: viewController, callback: callback)
+BidinfluenceSDK.showRewardedVideoAd("placement_id", from: viewController, callback: callback)
+BidinfluenceSDK.getBannerAdView("placement_id", position: .header, callback: callback)
 ```
 
 Full list: [api-reference.md](developer/api-reference.md).
@@ -110,8 +110,8 @@ Full list: [api-reference.md](developer/api-reference.md).
 |------|---------|
 | [`README.md`](../README.md) | Public integrator documentation |
 | [`RELEASE.md`](../RELEASE.md) | Release checklist |
-| [`bidscubeSdk.podspec`](../bidscubeSdk.podspec) | CocoaPods spec |
+| [`bidinfluenceSdk.podspec`](../bidinfluenceSdk.podspec) | CocoaPods spec |
 | [`Package.swift`](../Package.swift) | SPM manifest |
-| [`bidscubeSdk/bidscubeSdk.docc/`](../bidscubeSdk/bidscubeSdk.docc/) | Xcode DocC catalog |
+| [`bidinfluenceSdk/bidinfluenceSdk.docc/`](../bidinfluenceSdk/bidinfluenceSdk.docc/) | Xcode DocC catalog |
 | [`testApp-ios/`](../testApp-ios/) | Internal QA app |
-| [`Tests/bidscubeSdkTests/`](../Tests/bidscubeSdkTests/) | Unit tests |
+| [`Tests/bidinfluenceSdkTests/`](../Tests/bidinfluenceSdkTests/) | Unit tests |

@@ -10,14 +10,14 @@ All must match before release:
 
 | File | Field |
 |------|-------|
-| `bidscubeSdk/Core/Constants.swift` | `sdkVersion = "X.Y.Z"` |
-| `bidscubeSdk.podspec` | `spec.version = "X.Y.Z"` |
+| `bidinfluenceSdk/Core/Constants.swift` | `sdkVersion = "X.Y.Z"` |
+| `bidinfluenceSdk.podspec` | `spec.version = "X.Y.Z"` |
 | `README.md` / `doc/README.md` | Current version and install snippets |
 | Git tag | `vX.Y.Z` |
 
 Helper script (optional):
 ```bash
-./scripts/update-version.sh 1.2.5
+./scripts/update-version.sh 1.0.0
 ```
 Review diff manually — script also adds generic changelog line.
 
@@ -26,23 +26,23 @@ Review diff manually — script also adds generic changelog line.
 ## Local build checklist
 
 ```bash
-cd bidscube-sdk-ios
+cd bidinfluence-sdk-ios
 pod install
 
 # Framework
-xcodebuild -workspace bidscubeSdk.xcworkspace \
-  -scheme bidscubeSdk \
+xcodebuild -workspace bidinfluenceSdk.xcworkspace \
+  -scheme BidinfluenceSDK \
   -destination 'generic/platform=iOS Simulator' \
   build
 
 # Test app
-xcodebuild -workspace bidscubeSdk.xcworkspace \
+xcodebuild -workspace bidinfluenceSdk.xcworkspace \
   -scheme testApp-ios \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   build
 
 # Podspec lint
-pod spec lint bidscubeSdk.podspec --allow-warnings --verbose
+pod spec lint bidinfluenceSdk.podspec --allow-warnings --verbose
 ```
 
 ---
@@ -52,21 +52,21 @@ pod spec lint bidscubeSdk.podspec --allow-warnings --verbose
 See [`RELEASE.md`](../../RELEASE.md) for full checklist.
 
 ```bash
-./scripts/update-version.sh 1.2.5
+./scripts/update-version.sh 1.0.0
 
-git commit -m "release: bidscubeSdk 1.2.5"
-git tag -a v1.2.5 -m "bidscubeSdk 1.2.5"
+git commit -m "release: BidinfluenceSDK 1.0.0"
+git tag -a v1.0.0 -m "BidinfluenceSDK 1.0.0"
 git push origin main
-git push origin v1.2.5
+git push origin v1.0.0
 ```
 
 Or use placeholders:
 
 ```bash
-VERSION=1.2.5
+VERSION=1.0.0
 ./scripts/update-version.sh "$VERSION"
-git commit -m "release: bidscubeSdk $VERSION"
-git tag -a "v$VERSION" -m "bidscubeSdk $VERSION"
+git commit -m "release: BidinfluenceSDK $VERSION"
+git tag -a "v$VERSION" -m "BidinfluenceSDK $VERSION"
 git push origin main
 git push origin "v$VERSION"
 ```
@@ -94,7 +94,7 @@ git push origin "v$VERSION"
 
 Success notification.
 
-**Environment:** `bidscube_env` on GitHub.
+**Environment:** `bidinfluence` on GitHub.
 
 ---
 
@@ -102,9 +102,9 @@ Success notification.
 
 | Channel | Consumer action |
 |---------|-----------------|
-| **SPM** | `.package(url: "…", from: "1.2.5")` |
-| **CocoaPods** | `pod 'bidscubeSdk', '~> 1.2.5'` |
-| **MAX adapter** | Separately distributed Bidscube MAX mediation adapter; pulls `bidscubeSdk` transitively when configured — do not duplicate the SDK pod |
+| **SPM** | `.package(url: "…", from: "1.0.0")` |
+| **CocoaPods** | `pod 'bidinfluenceSdk', '~> 1.0.0'` |
+| **MAX adapter** | Publish separately against `BidinfluenceSDK`. Do not add a second SDK pod when the adapter already depends on it |
 
 Tag must exist on GitHub before CocoaPods trunk validation succeeds (podspec `source.tag`).
 
@@ -133,7 +133,7 @@ Video interstitial module is **included** in framework.
 ## Post-release
 
 1. Verify GitHub Release created
-2. `pod search bidscubeSdk` — shows new version
+2. `pod search BidinfluenceSDK` — shows `1.0.0`
 3. Notify adapter team if minimum SDK version changes
 4. Update Flutter/other platform wrappers if applicable
 
@@ -142,5 +142,5 @@ Video interstitial module is **included** in framework.
 ## Rollback
 
 CocoaPods versions cannot be deleted easily. If bad release:
-1. Ship **1.2.6** fix forward
+1. Ship the next patch (for example **1.0.1**) forward
 2. Yank only as last resort via CocoaPods trunk (requires owner)

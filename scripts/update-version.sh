@@ -16,10 +16,10 @@ fi
 echo "Updating version to $VERSION..."
 
 # Update podspec
-if [ -f "bidscubeSdk.podspec" ]; then
-    sed -i.bak "s/spec.version.*=.*/spec.version      = \"$VERSION\"/" bidscubeSdk.podspec
-    rm -f bidscubeSdk.podspec.bak
-    echo "✅ Updated bidscubeSdk.podspec"
+if [ -f "bidinfluenceSdk.podspec" ]; then
+    sed -i.bak "s/spec.version.*=.*/spec.version      = \"$VERSION\"/" bidinfluenceSdk.podspec
+    rm -f bidinfluenceSdk.podspec.bak
+    echo "✅ Updated bidinfluenceSdk.podspec"
 fi
 
 # Update package.json if it exists
@@ -35,16 +35,16 @@ if [ -f "package.json" ]; then
 fi
 
 # Update any version constants in Swift files
-if [ -f "bidscubeSdk/Core/Constants.swift" ]; then
-    sed -i.bak "s/public static let sdkVersion = \".*\"/public static let sdkVersion = \"$VERSION\"/" bidscubeSdk/Core/Constants.swift
-    rm -f bidscubeSdk/Core/Constants.swift.bak
+if [ -f "bidinfluenceSdk/Core/Constants.swift" ]; then
+    sed -i.bak "s/public static let sdkVersion = \".*\"/public static let sdkVersion = \"$VERSION\"/" bidinfluenceSdk/Core/Constants.swift
+    rm -f bidinfluenceSdk/Core/Constants.swift.bak
     echo "✅ Updated Constants.swift"
 fi
 
 # Update Sources version if it exists
-if [ -f "bidscubeSdk/Core/Constants.swift" ]; then
-    sed -i.bak "s/public static let sdkVersion = \".*\"/public static let sdkVersion = \"$VERSION\"/" bidscubeSdk/Core/Constants.swift
-    rm -f bidscubeSdk/Core/Constants.swift.bak
+if [ -f "bidinfluenceSdk/Core/Constants.swift" ]; then
+    sed -i.bak "s/public static let sdkVersion = \".*\"/public static let sdkVersion = \"$VERSION\"/" bidinfluenceSdk/Core/Constants.swift
+    rm -f bidinfluenceSdk/Core/Constants.swift.bak
     echo "✅ Updated Constants.swift"
 fi
 

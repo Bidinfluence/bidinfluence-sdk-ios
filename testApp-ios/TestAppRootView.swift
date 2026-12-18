@@ -1,5 +1,5 @@
 import SwiftUI
-import bidscubeSdk
+import bidinfluenceSdk
 
 struct TestAppRootView: View {
     private let delegate = TestAdDelegate()
@@ -40,15 +40,15 @@ struct TestAppRootView: View {
             #endif
         }
         .onAppear {
-            if !BidscubeSDK.isInitialized() {
+            if !BidinfluenceSDK.isInitialized() {
                 let config = SDKConfig.Builder()
                     .enableLogging(true)
                     .enableDebugMode(true)
                     .userId("test-app-user-001")
                     .build()
-                BidscubeSDK.initialize(config: config)
+                BidinfluenceSDK.initialize(config: config)
             }
-            BidscubeSDK.requestConsentInfoUpdate(callback: delegate)
+            BidinfluenceSDK.requestConsentInfoUpdate(callback: delegate)
         }
     }
 }

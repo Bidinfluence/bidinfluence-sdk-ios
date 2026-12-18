@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import WebKit
-import bidscubeSdk
+import bidinfluenceSdk
 
 /// Measures `location` / `referrer` on current SDK load paths (BannerAdView, video end-card HTML, NativeAdView).
 final class SdkLocationProbeRunner: NSObject {
@@ -392,7 +392,7 @@ enum SdkLocationProbeFixtures {
       <script>
       (function(){
         var hostname = window.location.hostname;
-        console.log('[BidscubeProbe] companion hostname=' + hostname);
+        console.log('[BidinfluenceProbe] companion hostname=' + hostname);
       })();
       </script>
     </body>

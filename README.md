@@ -1,10 +1,10 @@
-# BidsCube iOS SDK
+# Bidinfluence iOS SDK
 
-Bidscube iOS SDK is a lightweight ad SDK for displaying image, banner, native, and video ads on iOS.
+Bidinfluence iOS SDK is a lightweight ad SDK for displaying image, banner, native, and video ads on iOS.
 
-**Current version:** `1.2.14` · **Package:** `bidscubeSdk` · **Minimum iOS:** 13.0
+**Current version:** `1.0.0` · **Package:** `bidinfluenceSdk` · **Minimum iOS:** 13.0
 
-In-repo documentation: `bidscubeSdk/bidscubeSdk.docc/` (DocC) and `doc/` (developer guides).
+In-repo documentation: `bidinfluenceSdk/bidinfluenceSdk.docc/` (DocC) and `doc/` (developer guides).
 
 ## Features
 
@@ -25,16 +25,16 @@ The SDK uses the existing legacy GET ad request flow. OpenRTB support is respons
 - Swift 6.0+
 - CocoaPods 1.10.0+ or Swift Package Manager
 
-### AppLovin MAX mediation
-**Versions are separate:** the BidsCube iOS library is **`bidscubeSdk`** (e.g. **1.2.14**). The AppLovin pod **`AppLovinMediationBidscubeAdapter`** has its **own** version (e.g. **1.0.3**) and declares `bidscubeSdk ~> 1.2` — CocoaPods installs **bidscubeSdk** transitively; you do **not** add `pod 'bidscubeSdk'` when you already use the adapter. Also add **AppLovinSDK** (≥ 13.0). Deployment target iOS 13.0+.
+### Mediation adapters
+Publish **bidinfluenceSdk** `1.0.0` as its own Swift package and CocoaPods pod. The public type is `BidinfluenceSDK`. A mediation adapter is a separate pod: it should depend on `bidinfluenceSdk`, and the app should not add a second copy of the SDK when the adapter already brings it in. Also add **AppLovinSDK** (≥ 13.0) when integrating MAX. Deployment target iOS 13.0+.
 
 ## Installation
 ### Swift Package Manager (recommended)
-1. File → **Add Package Dependencies** → `https://github.com/bidscube/bidscube-sdk-ios.git`
-2. Pick BidsCube library version **1.2.14** (or `from: "1.2.14"` in `Package.swift`)
+1. File → **Add Package Dependencies** → `https://github.com/Bidinfluence/bidinfluence-sdk-ios.git`
+2. Pick Bidinfluence library version **1.0.0** (or `from: "1.0.0"` in `Package.swift`)
 ```swift
 dependencies: [
-    .package(url: "https://github.com/bidscube/bidscube-sdk-ios.git", from: "1.2.14")
+    .package(url: "https://github.com/Bidinfluence/bidinfluence-sdk-ios.git", from: "1.0.0")
 ]
 ```
 
@@ -44,33 +44,20 @@ platform :ios, '13.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'bidscubeSdk', '~> 1.2.14'
+  pod 'bidinfluenceSdk', '~> 1.0.0'
 end
 ```
-Run `pod install`.
-
-### CocoaPods + AppLovin MAX (example)
-Adapter pod version (e.g. **1.0.3**) ≠ `bidscubeSdk` version (**1.2.14**). Only adapter + AppLovinSDK; `bidscubeSdk` comes transitively.
-
-```ruby
-platform :ios, '13.0'
-use_frameworks!
-
-target 'YourApp' do
-  pod 'AppLovinSDK', '~> 13.0'
-  pod 'AppLovinMediationBidscubeAdapter', '~> 1.0.3' # resolves bidscubeSdk ~> 1.2
-end
-```
+Run `pod install`. The pod name `bidinfluenceSdk` is new, so `1.0.0` is the first trunk release.
 
 ### Manual Installation
 1. Download the repo.
-2. Add `bidscubeSdk` to your project.
+2. Add `bidinfluenceSdk` to your project.
 3. Link `UIKit`, `WebKit`, `AVFoundation`, `MediaPlayer`, and `GoogleAds-IMA-iOS-SDK`.
 
 ## Quick start
 ### 1. Initialize the SDK
 ```swift
-import bidscubeSdk
+import bidinfluenceSdk
 
 let config = SDKConfig.Builder()
    .enableLogging(true)
@@ -83,7 +70,7 @@ let config = SDKConfig.Builder()
     .skAdNetworkConversionValue(1)
     .build()
 
-BidscubeSDK.initialize(config: config)
+BidinfluenceSDK.initialize(config: config)
 ```
 
 ### OpenRTB 2.6-style podded video responses
@@ -115,7 +102,7 @@ Set `openRtbPodMetadataEnabled(false)` to disable pod parsing and keep legacy ro
 ### 2. Default initialization (optional)
 
 ```swift
-BidscubeSDK.initialize()
+BidinfluenceSDK.initialize()
 ```
 
 ### 3. Request ads
@@ -168,30 +155,30 @@ let adDelegate = AdDelegate()
 ### Image Ads
 
 ```swift
-BidscubeSDK.showImageAd("your_image_placement_id", adDelegate)
+BidinfluenceSDK.showImageAd("your_image_placement_id", adDelegate)
 
-let imageAdView = BidscubeSDK.getImageAdView("your_image_placement_id", adDelegate)
+let imageAdView = BidinfluenceSDK.getImageAdView("your_image_placement_id", adDelegate)
 view.addSubview(imageAdView)
 ```
 
 ### Banner Ads
 
 ```swift
-BidscubeSDK.showHeaderBanner("your_banner_placement_id", in: viewController, callback: adDelegate)
-BidscubeSDK.showFooterBanner("your_banner_placement_id", in: viewController, callback: adDelegate)
-let banner = BidscubeSDK.getBannerAdView("your_banner_placement_id", position: .header, callback: adDelegate)
+BidinfluenceSDK.showHeaderBanner("your_banner_placement_id", in: viewController, callback: adDelegate)
+BidinfluenceSDK.showFooterBanner("your_banner_placement_id", in: viewController, callback: adDelegate)
+let banner = BidinfluenceSDK.getBannerAdView("your_banner_placement_id", position: .header, callback: adDelegate)
 ```
 
 ### Video Ads
 
 ```swift
-BidscubeSDK.showInterstitialVideoAd("your_video_placement_id", from: viewController, callback: adDelegate)
-BidscubeSDK.showRewardedVideoAd("your_video_placement_id", from: viewController, callback: adDelegate)
-BidscubeSDK.showVideoAd("your_video_placement_id", adDelegate) // legacy; uses key window
+BidinfluenceSDK.showInterstitialVideoAd("your_video_placement_id", from: viewController, callback: adDelegate)
+BidinfluenceSDK.showRewardedVideoAd("your_video_placement_id", from: viewController, callback: adDelegate)
+BidinfluenceSDK.showVideoAd("your_video_placement_id", adDelegate) // legacy; uses key window
 
-let interstitialView = BidscubeSDK.getInterstitialVideoAdView("your_video_placement_id", adDelegate)
-let rewardedView = BidscubeSDK.getRewardedVideoAdView("your_video_placement_id", adDelegate)
-let videoView = BidscubeSDK.getVideoAdView("your_video_placement_id", adDelegate)
+let interstitialView = BidinfluenceSDK.getInterstitialVideoAdView("your_video_placement_id", adDelegate)
+let rewardedView = BidinfluenceSDK.getRewardedVideoAdView("your_video_placement_id", adDelegate)
+let videoView = BidinfluenceSDK.getVideoAdView("your_video_placement_id", adDelegate)
 ```
 
 Video playback uses Google IMA. The SDK passes either an ad tag URL or inline VAST XML as `adsResponse`. `onUserRewarded` is only for rewarded video and only after natural completion — not on skip, close, or failure.
@@ -199,9 +186,9 @@ Video playback uses Google IMA. The SDK passes either an ad tag URL or inline VA
 ### Native Ads
 
 ```swift
-BidscubeSDK.showNativeAd("your_native_placement_id", adDelegate)
+BidinfluenceSDK.showNativeAd("your_native_placement_id", adDelegate)
 
-let nativeAdView = BidscubeSDK.getNativeAdView("your_native_placement_id", adDelegate)
+let nativeAdView = BidinfluenceSDK.getNativeAdView("your_native_placement_id", adDelegate)
 view.addSubview(nativeAdView)
 ```
 
@@ -219,7 +206,7 @@ The SDK supports different placement IDs for various ad types and positions:
 
 ### Production Placement IDs
 
-Contact BidsCube support to get your production placement IDs for:
+Contact Bidinfluence support to get your production placement IDs for:
 - **Image Ads**: Banner, header, footer positions
 - **Video Ads**: Interstitial, rewarded video
 - **Native Ads**: In-feed, content recommendations
@@ -246,8 +233,8 @@ enum AdPosition {
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/bidscube/bidscube-sdk-ios.git
-   cd bidscube-sdk-ios
+   git clone https://github.com/Bidinfluence/bidinfluence-sdk-ios.git
+   cd bidinfluence-sdk-ios
    ```
 
 2. **Install dependencies**:
@@ -257,7 +244,7 @@ enum AdPosition {
 
 3. **Open the workspace**:
    ```bash
-   open bidscubeSdk.xcworkspace
+   open bidinfluenceSdk.xcworkspace
    ```
 
 ### Running Tests
@@ -304,7 +291,7 @@ let config = SDKConfig.Builder()
 - **Ad types**: image, video, native.
 - **Test placements**: `20212` (image/banner), `20213` (video), `20214` (native).
 - **Positions** (`AdPosition` raw values): `unknown` (0), `aboveTheFold` (1), `dependOnScreenSize` (2), `belowTheFold` (3), `header` (4), `footer` (5), `sidebar` (6), `fullScreen` (7).
-- You can set a manual position before requesting with `BidscubeSDK.setAdPosition(_:)`; SDK falls back to server `position`, then `unknown`.
+- You can set a manual position before requesting with `BidinfluenceSDK.setAdPosition(_:)`; SDK falls back to server `position`, then `unknown`.
 - If the ad response contains both `adm` (ad markup) and `position`, the SDK triggers `onAdRenderOverride(adm:position:)` and skips built-in rendering so you can render the markup yourself.
 
 Example override hook:
@@ -317,7 +304,7 @@ class CustomDelegate: AdCallback {
 }
 ```
 
-See the in-repo demo `bidscubeSdk/Views/CustomAdRenderView.swift` for a working override flow.
+See the in-repo demo `bidinfluenceSdk/Views/CustomAdRenderView.swift` for a working override flow.
 
 ## Troubleshooting
 
@@ -358,13 +345,13 @@ let config = SDKConfig.Builder()
 1. **Using Xcode** (Recommended):
    - Create a new iOS project
    - File → Add Package Dependencies
-   - Enter: `https://github.com/bidscube/bidscube-sdk-ios.git`
+   - Enter: `https://github.com/Bidinfluence/bidinfluence-sdk-ios.git`
    - Build the project
 
 2. **Using existing workspace**:
    ```bash
-   open bidscubeSdk.xcworkspace
-   # Select bidscubeSdk scheme and build
+   open bidinfluenceSdk.xcworkspace
+   # Select BidinfluenceSDK scheme and build
    ```
 
 ## License
@@ -373,9 +360,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### Version 1.0.0
+- First Bidinfluence release. Module and CocoaPods pod are `bidinfluenceSdk` (`import bidinfluenceSdk`). Public type is `BidinfluenceSDK`.
+- Reset the shipping version to `1.0.0` so this package can be published independently of the previous SDK line.
+
 ### Version 1.2.14 (2026-12-15)
 - **Consent:** `ConsentManager` reads `IABTCF_TCString`, `IABTCF_gdprApplies`, and `IABUSPrivacy_String` from `UserDefaults.standard` on every ad request (UMP / MAX CMP storage).
-- **SDKConfig:** public mutable `gdpr` / `hasUserConsent` / `gdprConsent` / `usPrivacy` / `doNotSell` / `coppa` / `isAgeRestrictedUser`; `BidscubeSDK.set*` overrides for mediation adapters. Explicit config wins over IAB keys.
+- **SDKConfig:** public mutable `gdpr` / `hasUserConsent` / `gdprConsent` / `usPrivacy` / `doNotSell` / `coppa` / `isAgeRestrictedUser`; `BidinfluenceSDK.set*` overrides for mediation adapters. Explicit config wins over IAB keys.
 - **IDFA:** omit `ifa` (never send the zero UUID) when ATT is unauthorized, COPPA, GDPR-without-consent, or US do-not-sell (USP 3rd character `Y`).
 - **Logging:** `enableLogging` defaults to `false` in `SDKConfig`, `Logger`, and parameterless `initialize()`.
 
@@ -407,14 +398,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ### Version 1.2.5
 - **OpenRTB 2.6-style podded video:** response parsing for `bids[]`, `seatbid[].bid[]`, and `openrtb.video` / `openRtb.video` / root `video`; composes multi-slot inline VAST for IMA playback. Legacy GET requests unchanged; not a full OpenRTB bid-request client.
 - **OpenRTB config:** optional `openRtbPodMetadataEnabled`, pod validation mode, skip policy, and related builder flags on `SDKConfig`.
-- **Packaging:** SPM/CocoaPods exclude demo/test views under `bidscubeSdk/Tests/` and sample controllers from the production SDK.
+- **Packaging:** SPM/CocoaPods exclude demo/test views under `bidinfluenceSdk/Tests/` and sample controllers from the production SDK.
 - **Tests:** OpenRTB normalizer, playback plan builder, payload resolver, and VAST pod composer unit tests.
 
 ### Version 1.2.4
 - **Video interstitial (IMA/VAST):** fullscreen interstitial with custom skip overlay, preview end card, and VAST metadata parsing (companion image, click-through, skip offset).
 - **Preview flow:** end card after skip/complete when VAST has companion preview; without companion — no skip button, closes after video.
 - **`onEndCardShown`:** new callback when preview/end-card screen is displayed.
-- **APIs:** `showInterstitialVideoAd`, `presentAd(.video)`, `pushVideoAd`, inline `getInterstitialVideoAdView`; test helpers `presentTestVideoInterstitial`, `presentTestEndCardPreview`, `BidscubeSDKVideoInterstitialQA` fixtures.
+- **APIs:** `showInterstitialVideoAd`, `presentAd(.video)`, `pushVideoAd`, inline `getInterstitialVideoAdView`; test helpers `presentTestVideoInterstitial`, `presentTestEndCardPreview`, `BidinfluenceSDKVideoInterstitialQA` fixtures.
 - **Test app:** Video Interstitial QA tab with Case 1 / Case 2 and preview-only screens.
 
 ### Version 1.2.3
@@ -443,7 +434,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### Version 0.2.1
 - Automated release via GitHub Actions
-- Hot fix for BidscubeSDK Flutter version compatibility
+- Hot fix for BidinfluenceSDK Flutter version compatibility
 - Bug fixes and improvements
 
 ### Version 0.1
@@ -460,4 +451,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**BidsCube iOS SDK** - Making mobile advertising simple and effective.
+**Bidinfluence iOS SDK** - Making mobile advertising simple and effective.

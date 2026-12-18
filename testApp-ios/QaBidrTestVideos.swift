@@ -38,7 +38,7 @@ enum QaBidrTestVideos {
         <VAST version="3.0">
           <Ad id="qa-inter-\(sample.id)">
             <InLine>
-              <AdSystem>BidscubeQA</AdSystem>
+              <AdSystem>BidinfluenceQA</AdSystem>
               <AdTitle><![CDATA[\(sample.label) interstitial 15s skip]]></AdTitle>
               <Impression><![CDATA[https://example.com/t?e=impression&fmt=inter]]></Impression>
               <Creatives>
@@ -70,7 +70,7 @@ enum QaBidrTestVideos {
         <VAST version="3.0">
           <Ad id="qa-reward-\(sample.id)">
             <InLine>
-              <AdSystem>BidscubeQA</AdSystem>
+              <AdSystem>BidinfluenceQA</AdSystem>
               <AdTitle><![CDATA[\(sample.label) rewarded no-skip]]></AdTitle>
               <Impression><![CDATA[https://example.com/t?e=impression&fmt=reward]]></Impression>
               <Creatives>

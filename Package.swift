@@ -3,14 +3,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "bidscubeSdk",
+    name: "bidinfluenceSdk",
     platforms: [
         .iOS(.v13)
     ],
     products: [
         .library(
-            name: "bidscubeSdk",
-            targets: ["bidscubeSdk"]
+            name: "bidinfluenceSdk",
+            targets: ["bidinfluenceSdk"]
         ),
     ],
     dependencies: [
@@ -21,14 +21,14 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "bidscubeSdk",
+            name: "bidinfluenceSdk",
             dependencies: [
                 .product(
                     name: "GoogleInteractiveMediaAds",
                     package: "swift-package-manager-google-interactive-media-ads-ios"
                 )
             ],
-            path: "bidscubeSdk",
+            path: "bidinfluenceSdk",
             exclude: [
                 "Tests",
                 "Controller/ViewController.swift",
@@ -52,9 +52,9 @@ let package = Package(
            ]
         ),
         .testTarget(
-            name: "bidscubeSdkTests",
-            dependencies: ["bidscubeSdk"],
-            path: "Tests/bidscubeSdkTests"
+            name: "bidinfluenceSdkTests",
+            dependencies: ["bidinfluenceSdk"],
+            path: "Tests/bidinfluenceSdkTests"
         )
     ],
     swiftLanguageModes: [.v6]

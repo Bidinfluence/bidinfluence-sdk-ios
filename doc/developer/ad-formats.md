@@ -22,7 +22,7 @@ How each ad format works inside the SDK.
 
 - WKWebView renders HTML/JS from SSP.
 - Positions: header (top), footer (bottom), sidebar (trailing).
-- SDK tracks instances in `BidscubeSDK.activeBanners` for lifecycle.
+- SDK tracks instances in `BidinfluenceSDK.activeBanners` for lifecycle.
 - Supports corner radius variants.
 - Clicks → `onAdClicked`.
 
@@ -142,7 +142,7 @@ Demo: `CustomAdRenderView.swift`
 
 Test app includes `MAXTestView` — separate from SDK core.
 
-If integrating through AppLovin MAX, use the separately distributed Bidscube MAX mediation adapter. Do not add a duplicate direct `bidscubeSdk` dependency if the adapter already pulls the SDK transitively.
+If integrating through AppLovin MAX, use the separately distributed Bidinfluence MAX mediation adapter. Do not add a duplicate direct `BidinfluenceSDK` dependency if the adapter already pulls the SDK transitively.
 
 Adapter version ≠ SDK version. The adapter is distributed separately from this repository. See public README.
 
